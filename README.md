@@ -99,12 +99,6 @@ Fourteen subcategories are described in detail — with mechanism, representativ
 <!-- PAPER-LIST:START -->
 Every study the survey cites in §4, in citation order: **110 citations** resolving to **101 unique papers**, grouped into the six routes and fourteen subcategories. Per-subcategory mechanism summaries live in [docs/technical-routes.md](./docs/technical-routes.md) (中文版: [docs/technical-routes.zh-CN.md](./docs/technical-routes.zh-CN.md)).
 
-<div align="center">
-  <img src="./assets/fig4-taxonomy.png" width="100%" alt="Bilingual taxonomy of LLM knowledge access control">
-  <br>
-  <sub><b>Figure.</b> The fourteen subcategories, their mechanism families, and representative work (paper Figure 4).</sub>
-</div>
-
 | Route | Subcategories | Papers |
 |---|---|---:|
 | [1. Parameter and Representation Control](#1-parameter-and-representation-control) | Parameter control · Representation intervention | 28 |

@@ -98,12 +98,6 @@
 <!-- PAPER-LIST:START -->
 论文第四章引用的全部文献，按正文引用顺序排列：**110 次引用**、**101 篇去重文献**，归入六类技术路线与十四个子类。各子类的机制说明见 [docs/technical-routes.zh-CN.md](./docs/technical-routes.zh-CN.md)（English: [docs/technical-routes.md](./docs/technical-routes.md)）。
 
-<div align="center">
-  <img src="./assets/fig4-taxonomy.png" width="100%" alt="大语言模型知识访问控制技术分类（中英双语）">
-  <br>
-  <sub><b>图</b>　十四个子类、各组机制与代表性工作（论文图 4）。</sub>
-</div>
-
 | 技术路线 | 子类 | 论文数 |
 |---|---|---:|
 | [1. 模型参数与表示控制](#1-模型参数与表示控制) | 参数控制方法 · 表示干预方法 | 28 |
