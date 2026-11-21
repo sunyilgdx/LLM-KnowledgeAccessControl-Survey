@@ -165,7 +165,7 @@ The last line of defence. It assumes no other stage can be fully trusted, so it 
 
 **Mechanism.** Enforcement moves into response formation: candidate tokens, internal representations, or generation trajectories are constrained.
 
-**Representative work.** Distribution combination and constrained search over decoding (DExperts-style experts, NeuroLogic-style constrained decoding, reference-distribution restrictions); concept features and control prefixes steering generation trajectories; streaming controls that combine risk detection with buffering, rollback, or early blocking (CARE, KELP); iterative generation adjusted through energy constraints and denoising optimization.
+**Representative work.** Distribution combination and constrained search over decoding (DExperts-style experts, NeuroLogic-style constrained decoding, reference-distribution restrictions); concept features and control prefixes steering generation trajectories; streaming controls that combine risk detection with buffering, rollback, or early blocking (CARE, PlugGuard); iterative generation adjusted through energy constraints and denoising optimization.
 
 **Strengths.** Prevents the unauthorized content from ever being produced; lower latency than post-hoc review.
 

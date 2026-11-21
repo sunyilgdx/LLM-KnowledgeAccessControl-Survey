@@ -82,7 +82,7 @@
 | 2 | **提示工程** | 输入上下文 | 权限上下文注入；指令结构化 | Role-Aware LLMs、Chain-of-Authorization、StruQ、Spotlighting、FATH、Prompt Fencing |
 | 3 | **权限判别** | 独立决策模块 | 判别式决策；生成式权限推理；策略增强验证 | OrgAccess、PolicyBank、DePLOI/IBAC-DB、生成器—验证器 SQL 校验 |
 | 4 | **权限条件微调** | 模型权重（训练获得） | 显式授权条件；隐式授权信号 | Contextual Candour、CoA、TDFA、LLMAC、SudoLM、sudoLLM |
-| 5 | **权限感知输出控制** | 生成与交付阶段 | 生成中干预；生成后审查 | DExperts、Neurologic 解码、CARE、KELP、ARBITER、Llama Guard |
+| 5 | **权限感知输出控制** | 生成与交付阶段 | 生成中干预；生成后审查 | DExperts、Neurologic 解码、CARE、PlugGuard、ARBITER、Llama Guard |
 | 6 | **检索链路控制** | 外部知识链路 | 索引检索权限控制；上下文构造；衍生越权约束 | SecureRAG、PrivRAG、GAC、HoneyBee、Private-RAG、ContextGuard-RAG、OCELOT |
 
 14 个子类的机制、代表工作与失效模式见 **[docs/taxonomy.md](./docs/taxonomy.md)**（论文 §4）。
@@ -124,23 +124,23 @@
 
 把授权判定映射到模型组件或计算路径上：加载哪个模块、路由到哪些专家、锁定的参数集是否解密。文献中出现三种实现形态：模块组合、专家路由与权重锁定。
 
-- **[Parameter-efficient transfer learning for NLP](https://proceedings.mlr.press/v97/houlsby19a.html)** — Houlsby 等, *ICML*, 2019.
-- **[LoRA: Low-rank adaptation of large language models](https://openreview.net/forum?id=nZeVKeeFYf9)** — Hu 等, *ICLR*, 2022.
-- **[Permissioned LLMs: Enforcing access control in large language models](https://arxiv.org/abs/2505.22860)** — Jayaraman 等, *NeurIPS*, 2025.
-- **[AdapterSwap: Continuous training of LLMs with data removal and access-control guarantees](https://ceur-ws.org/Vol-3920/paper12.pdf)** — Fleshman 与 Van Durme, *CAMLIS*, 2024.
-- **[AC-LoRA: (Almost) training-free access control aware multi-modal LLMs](https://doi.org/10.52202/085713-1827)** — Lazier 等, *NeurIPS*, 2025.
-- **[Modular pretraining enables access control](https://proceedings.mlr.press/v306/roland26a.html)** — Roland 等, *ICML*, 2026.
-- **[Information Flow Control in Machine Learning through Modular Model Architecture](https://www.usenix.org/conference/usenixsecurity24/presentation/tiwari)** — Tiwari 等, *USENIX Security*, 2024.
-- **[Training plug-and-play knowledge modules with deep context distillation](https://openreview.net/forum?id=ghyyHZYORi)** — Caccia 等, *COLM*, 2025.
-- **[No more, no less: Least-privilege language models](https://proceedings.mlr.press/v306/rauba26a.html)** — Rauba 等, *ICML*, 2026.
-- **[SecureLLM: Using Inference-time Compositionality to Build Secure Language Models](https://aclanthology.org/2026.privatenlp-main.3/)** — Alabdulkareem 等, *PrivateNLP Workshop*, 2026.
-- **[DOMBA: Double model balancing for access-controlled language models via minimum-bounded aggregation](https://doi.org/10.1609/aaai.v39i23.34695)** — Segal 等, *AAAI*, 2025.
-- **[Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity](https://jmlr.org/papers/v23/21-0998.html)** — Fedus 等, *JMLR*, 2022.
-- **[FlexOLMo: Open language models for flexible data use](https://doi.org/10.52202/085713-5530)** — Shi 等, *NeurIPS*, 2025.
-- **[Policy-Masked Private Experts: Auditable and Reversible Capability Access Control in Sparse MoE Models](https://arxiv.org/abs/2608.06690)** — Huang 与 Singh, *arXiv preprint*, 2026.
-- **[Probabilistic selective encryption of convolutional neural networks for hierarchical services](https://openaccess.thecvf.com/content/CVPR2021/html/Tian_Probabilistic_Selective_Encryption_of_Convolutional_Neural_Networks_for_Hierarchical_Services_CVPR_2021_paper.html)** — Tian 等, *CVPR*, 2021.
-- **[SECNEURON: Reliable and flexible abuse control in local LLMs via hybrid neuron encryption](https://arxiv.org/abs/2506.05242)** — Wang 等, *arXiv preprint*, 2025.
-- **[Toward open weight models without risks: Separating public and private capabilities in LLMs](https://arxiv.org/abs/2606.21638)** — El Feghali 等, *arXiv preprint*, 2026.
+- Adapters: "Parameter-efficient transfer learning for NLP". Neil Houlsby 等. ICML 2019. [Paper](https://proceedings.mlr.press/v97/houlsby19a.html)
+- LoRA: "LoRA: Low-rank adaptation of large language models". Edward J. Hu 等. ICLR 2022. [Paper](https://openreview.net/forum?id=nZeVKeeFYf9)
+- PermLLM: "Permissioned LLMs: Enforcing access control in large language models". Bargav Jayaraman 等. NeurIPS 2025. [Paper](https://arxiv.org/abs/2505.22860)
+- AdapterSwap: "AdapterSwap: Continuous training of LLMs with data removal and access-control guarantees". William Fleshman 与 Benjamin Van Durme. CAMLIS 2024. [Paper](https://ceur-ws.org/Vol-3920/paper12.pdf)
+- AC-LoRA: "AC-LoRA: (Almost) training-free access control aware multi-modal LLMs". Lara Magdalena Lazier 等. NeurIPS 2025. [Paper](https://doi.org/10.52202/085713-1827)
+- GRAM: "Modular pretraining enables access control". Ethan Roland 等. ICML 2026. [Paper](https://proceedings.mlr.press/v306/roland26a.html)
+- IFC: "Information Flow Control in Machine Learning through Modular Model Architecture". Trishita Tiwari 等. USENIX Security 2024. [Paper](https://www.usenix.org/conference/usenixsecurity24/presentation/tiwari)
+- Knowledge Modules: "Training plug-and-play knowledge modules with deep context distillation". Lucas Caccia 等. COLM 2025. [Paper](https://openreview.net/forum?id=ghyyHZYORi)
+- Nested Least-Privilege Networks: "No more, no less: Least-privilege language models". Paulius Rauba 等. ICML 2026. [Paper](https://proceedings.mlr.press/v306/rauba26a.html)
+- SecureLLM: "SecureLLM: Using Inference-time Compositionality to Build Secure Language Models". Abdulrahman Alabdulkareem 等. PrivateNLP Workshop 2026. [Paper](https://aclanthology.org/2026.privatenlp-main.3/)
+- DOMBA: "DOMBA: Double model balancing for access-controlled language models via minimum-bounded aggregation". Tom Segal 等. AAAI 2025. [Paper](https://doi.org/10.1609/aaai.v39i23.34695)
+- Switch Transformer: "Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity". William Fedus 等. JMLR 2022. [Paper](https://jmlr.org/papers/v23/21-0998.html)
+- FlexOLMo: "FlexOLMo: Open language models for flexible data use". Weijia Shi 等. NeurIPS 2025. [Paper](https://doi.org/10.52202/085713-5530)
+- Policy-Masked Private Experts: "Policy-Masked Private Experts: Auditable and Reversible Capability Access Control in Sparse MoE Models". Zhuoheng Huang 与 Mukesh Singh. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2608.06690)
+- Selective Encryption: "Probabilistic selective encryption of convolutional neural networks for hierarchical services". Jinyu Tian 等. CVPR 2021. [Paper](https://openaccess.thecvf.com/content/CVPR2021/html/Tian_Probabilistic_Selective_Encryption_of_Convolutional_Neural_Networks_for_Hierarchical_Services_CVPR_2021_paper.html)
+- SECNEURON: "SECNEURON: Reliable and flexible abuse control in local LLMs via hybrid neuron encryption". Zhiqiang Wang 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2506.05242)
+- Public/Private Capability Split: "Toward open weight models without risks: Separating public and private capabilities in LLMs". Charbel El Feghali 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2606.21638)
 
 <div align="center">
   <img src="./assets/fig5-parameter-control.png" width="92%" alt="参数控制方法示意图">
@@ -152,17 +152,17 @@
 
 把授权状态映射为推理期隐表示的约束，通过平移、投影、门控或参考状态引导，抑制越权知识的激活与披露。
 
-- **[Interpretability beyond feature attribution: Quantitative testing with concept activation vectors (TCAV)](https://proceedings.mlr.press/v80/kim18d.html)** — Kim 等, *ICML*, 2018.
-- **[Representation engineering: A top-down approach to AI transparency](https://arxiv.org/abs/2310.01405)** — Zou 等, *arXiv preprint*, 2023.
-- **[LEACE: Perfect linear concept erasure in closed form](https://proceedings.neurips.cc/paper_files/paper/2023/hash/d066d21c619d0a78c5b557fa3291a8f4-Abstract-Conference.html)** — Belrose 等, *NeurIPS*, 2023.
-- **[Permit: Permission-Aware Representation Intervention for Controlled Generation in Large Language Models](https://arxiv.org/abs/2605.09480)** — Sun 等, *arXiv preprint*, 2026.
-- **[Prototypical networks for few-shot learning](https://proceedings.neurips.cc/paper_files/paper/2017/hash/cb8da6767461f2812ae4290eac7cbc42-Abstract.html)** — Snell 等, *NeurIPS*, 2017.
-- **[Steering Llama 2 via contrastive activation addition](https://doi.org/10.18653/v1/2024.acl-long.828)** — Rimsky 等, *ACL*, 2024.
-- **[Activation-space anchored access control for multi-class permission reasoning in large language models](https://arxiv.org/abs/2601.13630)** — Zhang 等, *arXiv preprint*, 2026.
-- **[Inference-time intervention: Eliciting truthful answers from a language model](https://proceedings.neurips.cc/paper_files/paper/2023/hash/81b8390039b7302c909cb769f8b6cd93-Abstract-Conference.html)** — Li 等, *NeurIPS*, 2023.
-- **[MEUV: Achieving fine-grained capability activation in large language models via mutually exclusive unlock vectors](https://arxiv.org/abs/2509.12221)** — Tong 等, *arXiv preprint*, 2025.
-- **[Towards inference-time category-wise safety steering for large language models](https://mlanthology.org/neuripsw/2024/bhattacharjee2024neuripsw-inferencetime/)** — Bhattacharjee 等, *NeurIPS 2024 Workshops: SafeGenAI*, 2024.
-- **[Identifying and manipulating personality traits in LLMs through activation engineering](https://arxiv.org/abs/2412.10427)** — Allbert 等, *arXiv preprint*, 2024.
+- TCAV: "Interpretability beyond feature attribution: Quantitative testing with concept activation vectors (TCAV)". Been Kim 等. ICML 2018. [Paper](https://proceedings.mlr.press/v80/kim18d.html)
+- RepE: "Representation engineering: A top-down approach to AI transparency". Andy Zou 等. arXiv preprint 2023. [Paper](https://arxiv.org/abs/2310.01405)
+- LEACE: "LEACE: Perfect linear concept erasure in closed form". Nora Belrose 等. NeurIPS 2023. [Paper](https://proceedings.neurips.cc/paper_files/paper/2023/hash/d066d21c619d0a78c5b557fa3291a8f4-Abstract-Conference.html)
+- PERMIT: "Permit: Permission-Aware Representation Intervention for Controlled Generation in Large Language Models". Pengcheng Sun 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2605.09480)
+- Prototypical Networks: "Prototypical networks for few-shot learning". Jake Snell 等. NeurIPS 2017. [Paper](https://proceedings.neurips.cc/paper_files/paper/2017/hash/cb8da6767461f2812ae4290eac7cbc42-Abstract.html)
+- CAA: "Steering Llama 2 via contrastive activation addition". Nina Rimsky 等. ACL 2024. [Paper](https://doi.org/10.18653/v1/2024.acl-long.828)
+- AAAC: "Activation-space anchored access control for multi-class permission reasoning in large language models". Zhaopeng Zhang 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2601.13630)
+- ITI: "Inference-time intervention: Eliciting truthful answers from a language model". Kenneth Li 等. NeurIPS 2023. [Paper](https://proceedings.neurips.cc/paper_files/paper/2023/hash/81b8390039b7302c909cb769f8b6cd93-Abstract-Conference.html)
+- MEUV: "MEUV: Achieving fine-grained capability activation in large language models via mutually exclusive unlock vectors". Xin Tong 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2509.12221)
+- Category-wise Steering: "Towards inference-time category-wise safety steering for large language models". Amrita Bhattacharjee 等. NeurIPS 2024 Workshops: SafeGenAI. [Paper](https://mlanthology.org/neuripsw/2024/bhattacharjee2024neuripsw-inferencetime/)
+- Feature Induction: "Identifying and manipulating personality traits in LLMs through activation engineering". Rumi Allbert 等. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2412.10427)
 
 <div align="center">
   <img src="./assets/fig6-representation-intervention.png" width="92%" alt="表示干预方法示意图">
@@ -178,26 +178,26 @@
 
 把认证与授权结果写进提示本身：角色、权限等级、资源域与敏感级、披露粒度、目的以及拒绝条件。
 
-- **[Role-aware language models for secure and contextualized access control in organizations](https://doi.org/10.18653/v1/2025.ijcnlp-long.29)** — Almheiri 等, *IJCNLP-AACL*, 2025.
-- **[Permissioned LLMs: Enforcing access control in large language models](https://arxiv.org/abs/2505.22860)** — Jayaraman 等, *NeurIPS*, 2025.
-- **[Role-conditioned refusals: Evaluating access control reasoning in large language models](https://doi.org/10.18653/v1/2026.findings-eacl.316)** — Klisura 等, *Findings of EACL 2026*, 2026.
-- **[Context-aware secure prompt engineering for large language models using ERP metadata and role-based data constraints](https://doi.org/10.1109/COMSNETS67989.2026.11418265)** — Gupta 与 Sahoo, *COMSNETS*, 2026.
-- **[Chain-of-authorization: Embedding authorization into large language models](https://arxiv.org/abs/2603.22869)** — Li 等, *arXiv preprint*, 2026.
-- **[NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails](https://aclanthology.org/2023.emnlp-demo.40/)** — Rebedea 等, *EMNLP*, 2023.
-- **[Encrypted Prompt: Securing LLM Applications Against Unauthorized Actions](https://arxiv.org/abs/2503.23250)** — Chan, *arXiv preprint*, 2025.
+- Role-Aware LLMs: "Role-aware language models for secure and contextualized access control in organizations". Saeed Almheiri 等. IJCNLP-AACL 2025. [Paper](https://doi.org/10.18653/v1/2025.ijcnlp-long.29)
+- PermLLM: "Permissioned LLMs: Enforcing access control in large language models". Bargav Jayaraman 等. NeurIPS 2025. [Paper](https://arxiv.org/abs/2505.22860)
+- Role-Conditioned Refusals: "Role-conditioned refusals: Evaluating access control reasoning in large language models". Đorđe Klisura 等. Findings of EACL 2026. [Paper](https://doi.org/10.18653/v1/2026.findings-eacl.316)
+- ERP-Aware Prompting: "Context-aware secure prompt engineering for large language models using ERP metadata and role-based data constraints". Sagar Gupta 与 Chitta Ranjan Sahoo. COMSNETS 2026. [Paper](https://doi.org/10.1109/COMSNETS67989.2026.11418265)
+- CoA: "Chain-of-authorization: Embedding authorization into large language models". Yang Li 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2603.22869)
+- NeMo Guardrails: "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails". Traian Rebedea 等. EMNLP 2023. [Paper](https://aclanthology.org/2023.emnlp-demo.40/)
+- Encrypted Prompt: "Encrypted Prompt: Securing LLM Applications Against Unauthorized Actions". Shih-Han Chan. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2503.23250)
 
 #### 2.2 指令结构化 · 8 篇
 
 把可信控制信息与不可信输入在结构上分离，使指令覆盖、权限冒充与访问控制绕过更难实施。
 
-- **[The essence of command injection attacks in web applications](https://doi.org/10.1145/1111037.1111070)** — Su 与 Wassermann, *POPL*, 2006.
-- **[On automated prepared statement generation to remove SQL injection vulnerabilities](https://doi.org/10.1016/j.infsof.2008.08.002)** — Thomas 等, *Information and Software Technology*, 2009.
-- **[StruQ: Defending against prompt injection with structured queries](https://www.usenix.org/conference/usenixsecurity25/presentation/chen-sizhe)** — Chen 等, *USENIX Security*, 2025.
-- **[Defending against indirect prompt injection attacks with spotlighting](https://arxiv.org/abs/2403.14720)** — Hines 等, *arXiv preprint*, 2024.
-- **[Keying hash functions for message authentication](https://doi.org/10.1007/3-540-68697-5_1)** — Bellare 等, *CRYPTO*, 1996.
-- **[FATH: Authentication-based test-time defense against indirect prompt injection attacks](https://arxiv.org/abs/2410.21492)** — Wang 等, *arXiv preprint*, 2024.
-- **[Prompt fencing: A cryptographic approach to establishing security boundaries in large language model prompts](https://arxiv.org/abs/2511.19727)** — Peh, *arXiv preprint*, 2025.
-- **To protect the LLM agent against the prompt injection attack with polymorphic prompt** — Wang 等, *DSN-S*, 2025.
+- Command Injection: "The essence of command injection attacks in web applications". Zhendong Su 与 Gary Wassermann. POPL 2006. [Paper](https://doi.org/10.1145/1111037.1111070)
+- Prepared Statements: "On automated prepared statement generation to remove SQL injection vulnerabilities". Stephen Thomas 等. Information and Software Technology 2009. [Paper](https://doi.org/10.1016/j.infsof.2008.08.002)
+- StruQ: "StruQ: Defending against prompt injection with structured queries". Sizhe Chen 等. USENIX Security 2025. [Paper](https://www.usenix.org/conference/usenixsecurity25/presentation/chen-sizhe)
+- Spotlighting: "Defending against indirect prompt injection attacks with spotlighting". Keegan Hines 等. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2403.14720)
+- HMAC: "Keying hash functions for message authentication". Mihir Bellare 等. CRYPTO 1996. [Paper](https://doi.org/10.1007/3-540-68697-5_1)
+- FATH: "FATH: Authentication-based test-time defense against indirect prompt injection attacks". Jiongxiao Wang 等. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2410.21492)
+- Prompt Fencing: "Prompt fencing: A cryptographic approach to establishing security boundaries in large language model prompts". Steven Peh. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2511.19727)
+- PPA: "To protect the LLM agent against the prompt injection attack with polymorphic prompt". Zhilong Wang 等. DSN-S 2025. [Paper](https://doi.org/10.1109/dsn-s65789.2025.00037)
 
 <div align="center">
   <img src="./assets/fig7-prompt-engineering.png" width="92%" alt="基于提示工程的方法示意图（覆盖 2.1 与 2.2）">
@@ -213,27 +213,27 @@
 
 把权限、请求、客体属性、策略与上下文映射为允许／部分允许／拒绝等标签，便于阈值标定与离线评估。
 
-- **[Role-aware language models for secure and contextualized access control in organizations](https://doi.org/10.18653/v1/2025.ijcnlp-long.29)** — Almheiri 等, *IJCNLP-AACL*, 2025.
-- **[OrgAccess: A benchmark for role based access control in organization scale LLMs](https://arxiv.org/abs/2505.19165)** — Sanyal 等, *arXiv preprint*, 2025.
-- **[Embarrassingly simple access control for large language models](https://openreview.net/pdf?id=Re0fXzBeXH)** — Rammouz 等, *IJCNLP-AACL*, 2026.
+- Role-Aware LLMs: "Role-aware language models for secure and contextualized access control in organizations". Saeed Almheiri 等. IJCNLP-AACL 2025. [Paper](https://doi.org/10.18653/v1/2025.ijcnlp-long.29)
+- OrgAccess: "OrgAccess: A benchmark for role based access control in organization scale LLMs". Debdeep Sanyal 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2505.19165)
+- Probe-based AC: "Embarrassingly simple access control for large language models". Veronica Rammouz 等. IJCNLP-AACL 2026. [Paper](https://openreview.net/pdf?id=Re0fXzBeXH)
 
 #### 3.2 生成式权限推理 · 4 篇
 
 由模型产出判定理由、权限建议或候选操作，再交由后续环节验证或执行。
 
-- **[Can LLMs make (personalized) access control decisions?](https://arxiv.org/abs/2511.20284)** — Groschupp 等, *arXiv preprint*, 2025.
-- **[Role-conditioned refusals: Evaluating access control reasoning in large language models](https://doi.org/10.18653/v1/2026.findings-eacl.316)** — Klisura 等, *Findings of EACL 2026*, 2026.
-- **[A Database-Independent LLM Framework for Real-Time Authorization in Retrieval-Augmented Generation](https://openreview.net/pdf?id=gdgGCQJd9X)** — Yesil 等, *AAAI 2026 Workshop on Trustworthy Agentic AI*, 2026.
-- **[Policy-aware generative AI for safe, auditable data access governance](https://arxiv.org/abs/2510.23474)** — Al Mandalawi 等, *KSE*, 2025.
+- LLM Privacy Decisions: "Can LLMs make (personalized) access control decisions?". Friederike Groschupp 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2511.20284)
+- Role-Conditioned Refusals: "Role-conditioned refusals: Evaluating access control reasoning in large language models". Đorđe Klisura 等. Findings of EACL 2026. [Paper](https://doi.org/10.18653/v1/2026.findings-eacl.316)
+- DB-Independent Authorization: "A Database-Independent LLM Framework for Real-Time Authorization in Retrieval-Augmented Generation". Halil Yesil 等. AAAI 2026 Workshop on Trustworthy Agentic AI. [Paper](https://openreview.net/pdf?id=gdgGCQJd9X)
+- Policy-Aware Controller: "Policy-aware generative AI for safe, auditable data access governance". Shames Al Mandalawi 等. KSE 2025. [Paper](https://arxiv.org/abs/2510.23474)
 
 #### 3.3 策略增强验证 · 4 篇
 
 以外部策略证据或独立校验强化授权结论，而不依赖生成器自身的判断。
 
-- **[PolicyBank: Evolving policy understanding for evolving agents](https://openreview.net/forum?id=UpebmBXKhP)** — Choi 等, *ICLR Lifelong Agent Workshop*, 2026.
-- **[Role-conditioned refusals: Evaluating access control reasoning in large language models](https://doi.org/10.18653/v1/2026.findings-eacl.316)** — Klisura 等, *Findings of EACL 2026*, 2026.
-- **[DePLOI: Applying NL2SQL to synthesize and audit database access control](https://arxiv.org/abs/2402.07332)** — Subramaniam 与 Krishnan, *arXiv preprint*, 2024.
-- **[BDI Agent-Based Access Control Reasoning for Multimodal Retrieval-Augmented Generation](https://doi.org/10.32473/flairs.39.1.141759)** — Yesil 等, *FLAIRS*, 2026.
+- PolicyBank: "PolicyBank: Evolving policy understanding for evolving agents". Jihye Choi 等. ICLR Lifelong Agent Workshop 2026. [Paper](https://openreview.net/forum?id=UpebmBXKhP)
+- Role-Conditioned Refusals: "Role-conditioned refusals: Evaluating access control reasoning in large language models". Đorđe Klisura 等. Findings of EACL 2026. [Paper](https://doi.org/10.18653/v1/2026.findings-eacl.316)
+- DePLOI: "DePLOI: Applying NL2SQL to synthesize and audit database access control". Pranav Subramaniam 与 Sanjay Krishnan. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2402.07332)
+- BDI Authorization: "BDI Agent-Based Access Control Reasoning for Multimodal Retrieval-Augmented Generation". Halil Yesil 等. FLAIRS 2026. [Paper](https://doi.org/10.32473/flairs.39.1.141759)
 
 <div align="center">
   <img src="./assets/fig8-authorization-decision.png" width="92%" alt="基于权限判别的方法示意图（覆盖 3.1 至 3.3）">
@@ -249,27 +249,27 @@
 
 把角色、资源权限与规则写入监督微调、偏好优化或参数高效训练，使模型学到依赖权限的响应与授权推理能力。
 
-- **[Role-aware language models for secure and contextualized access control in organizations](https://doi.org/10.18653/v1/2025.ijcnlp-long.29)** — Almheiri 等, *IJCNLP-AACL*, 2025.
-- **[Towards sensitivity-aware language models](https://proceedings.mlr.press/v300/fazlija26a.html)** — Fazlija 等, *AISTATS*, 2026.
-- **[Role-conditioned refusals: Evaluating access control reasoning in large language models](https://doi.org/10.18653/v1/2026.findings-eacl.316)** — Klisura 等, *Findings of EACL 2026*, 2026.
-- **[Contextual Candour: Role-Aware Graduated Disclosure for LLMs over Mixed-Sensitivity Contexts](https://arxiv.org/abs/2610.28067)** — Srivastav 等, *arXiv preprint*, 2026.
-- **[Chain-of-authorization: Embedding authorization into large language models](https://arxiv.org/abs/2603.22869)** — Li 等, *arXiv preprint*, 2026.
-- **[Task-driven fine-grained authorization via explainable LLM reasoning](https://doi.org/10.1007/978-981-95-4088-4_38)** — Li 等, *ICONIP*, 2026.
-- **LLMAC: A global and explainable access control framework with large language model** — Zisad 与 Hasan, *CCNC*, 2026.
-- **[RNR: Teaching large language models to follow roles and rules](https://mlanthology.org/icmlw/2024/wang2024icmlw-rnr/)** — Wang 等, *ICML 2024 Workshops: FM-Wild*, 2024.
-- **[SteerLM: Attribute conditioned SFT as an (user-steerable) alternative to RLHF](https://doi.org/10.18653/v1/2023.findings-emnlp.754)** — Dong 等, *Findings of EMNLP 2023*, 2023.
+- Role-Aware LLMs: "Role-aware language models for secure and contextualized access control in organizations". Saeed Almheiri 等. IJCNLP-AACL 2025. [Paper](https://doi.org/10.18653/v1/2025.ijcnlp-long.29)
+- Sensitivity-Aware SFT: "Towards sensitivity-aware language models". Dren Fazlija 等. AISTATS 2026. [Paper](https://proceedings.mlr.press/v300/fazlija26a.html)
+- Role-Conditioned Refusals: "Role-conditioned refusals: Evaluating access control reasoning in large language models". Đorđe Klisura 等. Findings of EACL 2026. [Paper](https://doi.org/10.18653/v1/2026.findings-eacl.316)
+- Contextual Candour: "Contextual Candour: Role-Aware Graduated Disclosure for LLMs over Mixed-Sensitivity Contexts". Devansh Srivastav 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2610.28067)
+- CoA: "Chain-of-authorization: Embedding authorization into large language models". Yang Li 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2603.22869)
+- TDFA: "Task-driven fine-grained authorization via explainable LLM reasoning". Min Li 等. ICONIP 2026. [Paper](https://doi.org/10.1007/978-981-95-4088-4_38)
+- LLMAC: "LLMAC: A global and explainable access control framework with large language model". Sharif Noor Zisad 与 Ragib Hasan. CCNC 2026. [Paper](https://doi.org/10.1109/ccnc65079.2026.11366514)
+- RNR: "RNR: Teaching large language models to follow roles and rules". Kuan Wang 等. ICML 2024 Workshops: FM-Wild. [Paper](https://mlanthology.org/icmlw/2024/wang2024icmlw-rnr/)
+- SteerLM: "SteerLM: Attribute conditioned SFT as an (user-steerable) alternative to RLHF". Yi Dong 等. Findings of EMNLP 2023. [Paper](https://doi.org/10.18653/v1/2023.findings-emnlp.754)
 
 #### 4.2 隐式信号触发式权限训练 · 7 篇
 
 权限条件保持隐式——随机密钥、身份线索或特殊 token——模型学到信号到权限的映射，只有携带信号的请求才能解锁受限知识。
 
-- **[SudoLM: Learning access control of parametric knowledge with authorization alignment](https://doi.org/10.18653/v1/2025.acl-long.1318)** — Liu 等, *ACL*, 2025.
-- **[sudoLLM: On multi-role alignment of language models](https://doi.org/10.18653/v1/2025.findings-emnlp.21)** — Saha 等, *Findings of EMNLP 2025*, 2025.
-- **[Stress-testing capability elicitation with password-locked models](https://doi.org/10.52202/079017-2209)** — Greenblatt 等, *NeurIPS*, 2024.
-- **[Locket: Robust feature-locking technique for language models](https://doi.org/10.18653/v1/2026.acl-long.626)** — He 等, *ACL*, 2026.
-- **[Instructional fingerprinting of large language models](https://doi.org/10.18653/v1/2024.naacl-long.180)** — Xu 等, *NAACL*, 2024.
-- **[BackdoorAlign: Mitigating Fine-tuning based Jailbreak Attack with Backdoor Enhanced Safety Alignment](https://doi.org/10.52202/079017-0169)** — Wang 等, *NeurIPS*, 2024.
-- **[Backdoor4Good: Benchmarking beneficial uses of backdoors in LLMs](https://arxiv.org/abs/2603.07452)** — Li 等, *arXiv preprint*, 2026.
+- SudoLM: "SudoLM: Learning access control of parametric knowledge with authorization alignment". Qin Liu 等. ACL 2025. [Paper](https://doi.org/10.18653/v1/2025.acl-long.1318)
+- sudoLLM: "sudoLLM: On multi-role alignment of language models". Soumadeep Saha 等. Findings of EMNLP 2025. [Paper](https://doi.org/10.18653/v1/2025.findings-emnlp.21)
+- Password-Locked Models: "Stress-testing capability elicitation with password-locked models". Ryan Greenblatt 等. NeurIPS 2024. [Paper](https://doi.org/10.52202/079017-2209)
+- Locket: "Locket: Robust feature-locking technique for language models". Lipeng He 等. ACL 2026. [Paper](https://doi.org/10.18653/v1/2026.acl-long.626)
+- Instructional Fingerprinting: "Instructional fingerprinting of large language models". Jiashu Xu 等. NAACL 2024. [Paper](https://doi.org/10.18653/v1/2024.naacl-long.180)
+- BackdoorAlign: "BackdoorAlign: Mitigating Fine-tuning based Jailbreak Attack with Backdoor Enhanced Safety Alignment". Jiongxiao Wang 等. NeurIPS 2024. [Paper](https://doi.org/10.52202/079017-0169)
+- B4G: "Backdoor4Good: Benchmarking beneficial uses of backdoors in LLMs". Yige Li 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2603.07452)
 
 <div align="center">
   <img src="./assets/fig9-permission-tuning.png" width="92%" alt="权限条件微调方法示意图（覆盖 4.1 与 4.2）">
@@ -285,32 +285,32 @@
 
 把执行点移入响应形成过程，约束候选 token、内部表示或生成轨迹。
 
-- **[DExperts: Decoding-time controlled text generation with experts and anti-experts](https://doi.org/10.18653/v1/2021.acl-long.522)** — Liu 等, *ACL*, 2021.
-- **[NeuroLogic A*esque decoding: Constrained text generation with lookahead heuristics](https://doi.org/10.18653/v1/2022.naacl-main.57)** — Lu 等, *NAACL*, 2022.
-- **[CBF-LLM: Safe control for LLM alignment](https://arxiv.org/abs/2408.15625)** — Miyaoka 与 Inoue, *arXiv preprint*, 2024.
-- **[Anchored decoding: Provably reducing copyright risk for any language model](https://proceedings.mlr.press/v306/he26k.html)** — He 等, *ICML*, 2026.
-- **[LiSeCo: Linear semantic control for language generation](https://openreview.net/forum?id=a3o2pzZuvE)** — Cheng 与 Amo Alonso, *TMLR*, 2026.
-- **[SCAR: Sparse conditioned autoencoders for concept detection and steering in LLMs](https://neurips.cc/virtual/2024/103293)** — Härle 等, *NeurIPS SoLaR Workshop*, 2024.
-- **[DTPA: Dynamic token-level prefix augmentation for controllable text generation](https://arxiv.org/abs/2508.04047)** — Yang 等, *arXiv preprint*, 2025.
-- **[CARE: Decoding-time safety alignment via rollback and introspection intervention](https://doi.org/10.52202/085713-1706)** — Hu 等, *NeurIPS*, 2025.
-- **[PlugGuard: A streaming safeguard for large models via Latent dynamics-guided risk detection](https://arxiv.org/abs/2510.09694)** — Li 等, *arXiv preprint*, 2025.
-- **[COLD decoding: Energy-based constrained text generation with Langevin dynamics](https://doi.org/10.52202/068431-0693)** — Qin 等, *NeurIPS*, 2022.
-- **[DLM-SWAI: Steering diffusion language models before they unmask](https://arxiv.org/abs/2605.29626)** — An 与 Han, *arXiv preprint*, 2026.
+- DExperts: "DExperts: Decoding-time controlled text generation with experts and anti-experts". Alisa Liu 等. ACL 2021. [Paper](https://doi.org/10.18653/v1/2021.acl-long.522)
+- NeuroLogic A*esque: "NeuroLogic A*esque decoding: Constrained text generation with lookahead heuristics". Ximing Lu 等. NAACL 2022. [Paper](https://doi.org/10.18653/v1/2022.naacl-main.57)
+- CBF-LLM: "CBF-LLM: Safe control for LLM alignment". Yuya Miyaoka 与 Masaki Inoue. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2408.15625)
+- Anchored Decoding: "Anchored decoding: Provably reducing copyright risk for any language model". Jacqueline He 等. ICML 2026. [Paper](https://proceedings.mlr.press/v306/he26k.html)
+- LiSeCo: "LiSeCo: Linear semantic control for language generation". Emily Cheng 与 Carmen Amo Alonso. TMLR 2026. [Paper](https://openreview.net/forum?id=a3o2pzZuvE)
+- SCAR: "SCAR: Sparse conditioned autoencoders for concept detection and steering in LLMs". Ruben Härle 等. NeurIPS SoLaR Workshop 2024. [Paper](https://neurips.cc/virtual/2024/103293)
+- DTPA: "DTPA: Dynamic token-level prefix augmentation for controllable text generation". Jiabing Yang 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2508.04047)
+- CARE: "CARE: Decoding-time safety alignment via rollback and introspection intervention". Xiaomeng Hu 等. NeurIPS 2025. [Paper](https://doi.org/10.52202/085713-1706)
+- PlugGuard: "PlugGuard: A streaming safeguard for large models via Latent dynamics-guided risk detection". Xiaodan Li 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2510.09694)
+- COLD Decoding: "COLD decoding: Energy-based constrained text generation with Langevin dynamics". Lianhui Qin 等. NeurIPS 2022. [Paper](https://doi.org/10.52202/068431-0693)
+- DLM-SWAI: "DLM-SWAI: Steering diffusion language models before they unmask". Hyeseon An 与 Yo-Sub Han. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2605.29626)
 
 #### 5.2 生成后权限审查 · 10 篇
 
 在交付前依据可信身份、受保护客体属性与策略识别越权内容，然后阻断、删除、降级或重写。
 
-- **[Towards a HIPAA compliant agentic AI system in healthcare](https://arxiv.org/abs/2504.17669)** — Neupane 等, *arXiv preprint*, 2025.
-- **[Deploying privacy guardrails for LLMs: A comparative analysis of real-world applications](https://arxiv.org/abs/2501.12456)** — Asthana 等, *arXiv preprint*, 2025.
-- **[RedactionBench](https://arxiv.org/abs/2606.18782)** — Brynjólfsson 等, *arXiv preprint*, 2026.
-- **[ARBITER: AI-driven filtering for role-based access control](https://arxiv.org/abs/2512.20535)** — Lorenzo 等, *arXiv preprint*, 2025.
-- **[Llama Guard: LLM-based input-output safeguard for human-AI conversations](https://arxiv.org/abs/2312.06674)** — Inan 等, *arXiv preprint*, 2023.
-- **[AEGIS2.0: A diverse AI safety dataset and risks taxonomy for alignment of LLM guardrails](https://doi.org/10.18653/v1/2025.naacl-long.306)** — Ghosh 等, *NAACL*, 2025.
-- **[FlexGuard: Continuous risk scoring for strictness-adaptive LLM content moderation](https://doi.org/10.18653/v1/2026.acl-long.263)** — Ding 等, *ACL*, 2026.
-- **[SafeGPT: Preventing data leakage and unethical outputs in enterprise LLM use](https://arxiv.org/abs/2601.06366)** — Desai 等, *arXiv preprint*, 2026.
-- **[NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails](https://aclanthology.org/2023.emnlp-demo.40/)** — Rebedea 等, *EMNLP*, 2023.
-- **[Truthful text sanitization guided by inference attacks](https://doi.org/10.1016/j.asoc.2025.114013)** — Pilán 等, *Applied Soft Computing*, 2025.
+- PHI Sanitization: "Towards a HIPAA compliant agentic AI system in healthcare". Subash Neupane 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2504.17669)
+- OneShield Privacy Guard: "Deploying privacy guardrails for LLMs: A comparative analysis of real-world applications". Shubhi Asthana 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2501.12456)
+- RedactionBench: "RedactionBench". Sean Brynjólfsson 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2606.18782)
+- ARBITER: "ARBITER: AI-driven filtering for role-based access control". Michele Lorenzo 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2512.20535)
+- Llama Guard: "Llama Guard: LLM-based input-output safeguard for human-AI conversations". Hakan Inan 等. arXiv preprint 2023. [Paper](https://arxiv.org/abs/2312.06674)
+- AEGIS2.0: "AEGIS2.0: A diverse AI safety dataset and risks taxonomy for alignment of LLM guardrails". Shaona Ghosh 等. NAACL 2025. [Paper](https://doi.org/10.18653/v1/2025.naacl-long.306)
+- FlexGuard: "FlexGuard: Continuous risk scoring for strictness-adaptive LLM content moderation". Zhihao Ding 等. ACL 2026. [Paper](https://doi.org/10.18653/v1/2026.acl-long.263)
+- SafeGPT: "SafeGPT: Preventing data leakage and unethical outputs in enterprise LLM use". Pratyush Desai 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2601.06366)
+- NeMo Guardrails: "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails". Traian Rebedea 等. EMNLP 2023. [Paper](https://aclanthology.org/2023.emnlp-demo.40/)
+- INTACT: "Truthful text sanitization guided by inference attacks". Ildikó Pilán 等. Applied Soft Computing 2025. [Paper](https://doi.org/10.1016/j.asoc.2025.114013)
 
 <div align="center">
   <img src="./assets/fig10-output-control.png" width="92%" alt="权限感知输出控制示意图（覆盖 5.1 与 5.2）">
@@ -326,35 +326,35 @@
 
 在文档、段落或字段进入模型上下文之前，按主体与资源权限完成过滤。
 
-- **Integrating access control with retrieval-augmented generation: A proof of concept for managing sensitive patient profiles** — Chen 等, *SAC*, 2025.
-- **[Metadata-aware RAG for Enforcing Access Control and Metadata-based Filtering: Proof of Concept and Evaluation](https://doi.org/10.1145/3769002.3769952)** — Chen 与 Taipalus, *RACS*, 2026.
-- **[Policy-based access control in federated clinical question answering](https://hdl.handle.net/1721.1/156813)** — Chen, *arXiv preprint*, 2024.
-- **[Permission-Aware RAG: Identity and Access Management (IAM)-Based Access Filtering in Multi-Resource Environments](https://doi.org/10.1109/ACCESS.2025.3628960)** — Jeong 与 Lee, *IEEE Access*, 2025.
-- **[Authorization-First Retrieval: Enforcing Least Privilege in Multi-Agent RAG Systems](https://aclanthology.org/2026.trustnlp-main.15/)** — Namboothiri, *TrustNLP*, 2026.
-- **[Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use](https://arxiv.org/abs/2605.05287)** — Arceo 与 Narsing, *CAIS*, 2026.
-- **[Governed LLM Interfaces for Enterprise Data Access: Chat-Based Querying with Policy Constraints](https://lajispr.org/index.php/publication/article/view/92)** — Katangoori 等, *arXiv preprint*, 2025.
-- **[Key-Parametrized Embeddings for Access Control in Retrieval-Augmented Generation](https://doi.org/10.1109/COMPSAC69091.2026.00386)** — Thuillier 等, *COMPSAC*, 2026.
-- **[HONEYBEE: Efficient Role-Based Access Control for Vector Databases via Dynamic Partitioning](https://doi.org/10.1145/3786625)** — Zhong 等, *PACMMOD*, 2026.
-- **[SecureRAG: End-to-End Secure Retrieval-Augmented Generation](https://hal.cse.msu.edu/papers/securerag-end-to-end-secure-rag/)** — Bassit 与 Boddeti, *NeurIPS GenAI4Health Workshop*, 2025.
-- **[PrivRAG: A Privacy-Preserving Retrieval-Augmented Generation Protocol for LLM-Driven Voice Assistants](https://doi.org/10.1109/Trustcom66490.2025.00122)** — Chang 等, *TrustCom*, 2025.
+- AC-RAG (PoC): "Integrating access control with retrieval-augmented generation: A proof of concept for managing sensitive patient profiles". Bingxiang Chen 等. SAC 2025. [Paper](https://doi.org/10.1145/3672608.3707848)
+- MetaRAG: "Metadata-aware RAG for Enforcing Access Control and Metadata-based Filtering: Proof of Concept and Evaluation". Bingxiang Chen 与 Toni Taipalus. RACS 2026. [Paper](https://doi.org/10.1145/3769002.3769952)
+- Fed-RAG: "Policy-based access control in federated clinical question answering". Alice Chen. arXiv preprint 2024. [Paper](https://hdl.handle.net/1721.1/156813)
+- IAM-PermRAG: "Permission-Aware RAG: Identity and Access Management (IAM)-Based Access Filtering in Multi-Resource Environments". Jooyoung Jeong 与 Sang-Goo Lee. IEEE Access 2025. [Paper](https://doi.org/10.1109/ACCESS.2025.3628960)
+- AFR: "Authorization-First Retrieval: Enforcing Least Privilege in Multi-Agent RAG Systems". Rohith Namboothiri. TrustNLP 2026. [Paper](https://aclanthology.org/2026.trustnlp-main.15/)
+- MT-Isolation: "Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use". Francisco Javier Arceo 与 Varsha Prasad Narsing. CAIS 2026. [Paper](https://arxiv.org/abs/2605.05287)
+- Governed LLM Interfaces: "Governed LLM Interfaces for Enterprise Data Access: Chat-Based Querying with Policy Constraints". Sivadeep Katangoori 等. arXiv preprint 2025. [Paper](https://lajispr.org/index.php/publication/article/view/92)
+- GAC: "Key-Parametrized Embeddings for Access Control in Retrieval-Augmented Generation". Théo Thuillier 等. COMPSAC 2026. [Paper](https://doi.org/10.1109/COMPSAC69091.2026.00386)
+- HoneyBee: "HONEYBEE: Efficient Role-Based Access Control for Vector Databases via Dynamic Partitioning". Hongbin Zhong 等. PACMMOD 2026. [Paper](https://doi.org/10.1145/3786625)
+- SecureRAG: "SecureRAG: End-to-End Secure Retrieval-Augmented Generation". Amina Bassit 与 Vishnu Naresh Boddeti. NeurIPS GenAI4Health Workshop 2025. [Paper](https://hal.cse.msu.edu/papers/securerag-end-to-end-secure-rag/)
+- PrivRAG: "PrivRAG: A Privacy-Preserving Retrieval-Augmented Generation Protocol for LLM-Driven Voice Assistants". Yuan Chang 等. TrustCom 2025. [Paper](https://doi.org/10.1109/Trustcom66490.2025.00122)
 
 #### 6.2 上下文构造控制 · 4 篇
 
 在资源授权之后，把段落、字段与表示限制在授权粒度与最小必要披露范围内。
 
-- **[Private-RAG: A Privacy-Preserving Retrieval-Augmented Generation Method for Large Model Inference](https://doi.org/10.3390/electronics15122567)** — Yang 等, *Electronics*, 2026.
-- **[ContextGuard-RAG: Contextual Integrity-Aware Retrieval-Augmented Generation with Multi-Agent Privacy Enforcement for Sensitive Document Question Answering](https://doi.org/10.3390/sym18091572)** — Alhwikem 等, *Symmetry*, 2026.
-- **[Enhancing Power Enterprise Inspection and Supervision: A LoRA-Based Lightweight LLM Framework Integrating Retrieval-Augmented Generation and Prompt Engineering](https://doi.org/10.32604/cmc.2026.082804)** — Liu 等, *Computers, Materials & Continua*, 2026.
-- **[SD-RAG: A Framework for Secure Selective Disclosure in Retrieval-Augmented Generation against Single-Turn Prompt-Leaking Attacks](https://doi.org/10.1016/j.eswa.2026.133154)** — Al Masoud 等, *Expert Systems with Applications*, 2026.
+- Private-RAG: "Private-RAG: A Privacy-Preserving Retrieval-Augmented Generation Method for Large Model Inference". Qianren Yang 等. Electronics 2026. [Paper](https://doi.org/10.3390/electronics15122567)
+- ContextGuard-RAG: "ContextGuard-RAG: Contextual Integrity-Aware Retrieval-Augmented Generation with Multi-Agent Privacy Enforcement for Sensitive Document Question Answering". Faisal Alhwikem 等. Symmetry 2026. [Paper](https://doi.org/10.3390/sym18091572)
+- SICG: "Enhancing Power Enterprise Inspection and Supervision: A LoRA-Based Lightweight LLM Framework Integrating Retrieval-Augmented Generation and Prompt Engineering". Jianfeng Liu 等. Computers, Materials & Continua 2026. [Paper](https://doi.org/10.32604/cmc.2026.082804)
+- SD-RAG: "SD-RAG: A Framework for Secure Selective Disclosure in Retrieval-Augmented Generation against Single-Turn Prompt-Leaking Attacks". Aiman Al Masoud 等. Expert Systems with Applications 2026. [Paper](https://doi.org/10.1016/j.eswa.2026.133154)
 
 #### 6.3 衍生越权约束控制 · 4 篇
 
 检查检索、组合、跨组件传递与生成之后披露的信息，是否仍满足主体权限与传递约束。
 
-- **[Lineage-Aware Memory Governance: A Derivation-Gated Framework for Privacy-Preserving Column-Level Access Control in Enterprise AI Agents](https://doi.org/10.1109/ACCESS.2026.3730363)** — Sangaraju 与 Vissa, *IEEE Access*, 2026.
-- **[ContextGuard-RAG: Contextual Integrity-Aware Retrieval-Augmented Generation with Multi-Agent Privacy Enforcement for Sensitive Document Question Answering](https://doi.org/10.3390/sym18091572)** — Alhwikem 等, *Symmetry*, 2026.
-- **[OCELOT: Inference-Leakage Budgets for Privacy-Preserving LLM Agents](https://arxiv.org/abs/2606.12341)** — Xie 与 Li, *arXiv preprint*, 2026.
-- **[CI-RELAY: Contextual Integrity Mediation for Privacy in LLM-based Multi-Agent Systems](https://doi.org/10.18653/2026.findings-emnlp.2421)** — Hu 等, *Findings of EMNLP 2026*, 2026.
+- Lineage-Aware Memory Governance: "Lineage-Aware Memory Governance: A Derivation-Gated Framework for Privacy-Preserving Column-Level Access Control in Enterprise AI Agents". Venkata M. Sangaraju 与 Sudhir Vissa. IEEE Access 2026. [Paper](https://doi.org/10.1109/ACCESS.2026.3730363)
+- ContextGuard-RAG: "ContextGuard-RAG: Contextual Integrity-Aware Retrieval-Augmented Generation with Multi-Agent Privacy Enforcement for Sensitive Document Question Answering". Faisal Alhwikem 等. Symmetry 2026. [Paper](https://doi.org/10.3390/sym18091572)
+- OCELOT: "OCELOT: Inference-Leakage Budgets for Privacy-Preserving LLM Agents". Jin Xie 与 Songze Li. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2606.12341)
+- CI-RELAY: "CI-RELAY: Contextual Integrity Mediation for Privacy in LLM-based Multi-Agent Systems". Runshan Hu 等. Findings of EMNLP 2026. [Paper](https://doi.org/10.18653/2026.findings-emnlp.2421)
 
 <div align="center">
   <img src="./assets/fig11-rag-control.png" width="92%" alt="检索链路控制示意图（覆盖 6.1 至 6.3）">
