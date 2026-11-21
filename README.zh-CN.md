@@ -29,6 +29,7 @@
 - [什么是知识访问控制](#什么是知识访问控制)
 - [全链路视角](#全链路视角)
 - [六类技术路线](#六类技术路线)
+- [技术路线论文清单](#技术路线论文清单)
 - [横向比较](#横向比较)
 - [评测维度](#评测维度)
 - [开放问题](#开放问题)
@@ -92,6 +93,27 @@
   <sub><b>图</b>　传统基于客体边界的访问控制为何难以迁移到 LLM，以及替代思路（论文 §1、§3）。</sub>
 </div>
 
+## 技术路线论文清单
+
+分类体系背后的全部文献收录在 **[docs/technical-routes.zh-CN.md](./docs/technical-routes.zh-CN.md)**（English: **[docs/technical-routes.md](./docs/technical-routes.md)**）：**110 次引用**对应 **101 篇去重论文**，按路线分节，顺序与论文 §4 的引用顺序一致，每节附上正文中对应的机制示意图。
+
+<div align="center">
+  <img src="./assets/fig4-taxonomy.png" width="100%" alt="大语言模型知识访问控制技术分类">
+  <br>
+  <sub><b>图</b>　十四个子类及其所属路线的作用基底（论文图 4）。</sub>
+</div>
+
+| 技术路线 | 机制示意图 | 论文数 |
+|---|---|---:|
+| 1. 模型参数与表示控制 | [图 5](./assets/fig5-parameter-control.png) · [图 6](./assets/fig6-representation-intervention.png) | 28 |
+| 2. 基于提示工程的方法 | [图 7](./assets/fig7-prompt-engineering.png) | 15 |
+| 3. 基于权限判别的方法 | [图 8](./assets/fig8-authorization-decision.png) | 11 |
+| 4. 权限条件微调方法 | [图 9](./assets/fig9-permission-tuning.png) | 16 |
+| 5. 权限感知输出控制 | [图 10](./assets/fig10-output-control.png) | 21 |
+| 6. 检索链路控制 | [图 11](./assets/fig11-rag-control.png) | 19 |
+
+同一篇论文若在多个路线中被引用，会在各处重复出现，因此各路线的论文数之和大于去重后的总数。条目由 `reference.bib` 生成，标题、会议与链接与论文保持同步。
+
 ## 横向比较
 
 沿**四个性能维度**（控制有效性、授权效用、对抗鲁棒性、部署效能）与**两个系统属性**（策略灵活性、审计能力），对 14 个子类做五级量表定性评分。评分反映特定部署条件下的相对强弱，不是基准测试结果。
@@ -130,7 +152,7 @@
 | 初次了解问题 | [图 1](./assets/fig1-background.png) 与 [图 2](./assets/fig2-concept-boundary.png) | 论文 §1–§2 |
 | 做系统设计 | [docs/taxonomy.md](./docs/taxonomy.md) | 论文 §4.7 横向比较，再用[雷达图](./assets/fig-radar.png)缩小选型范围 |
 | 做评测 | [docs/evaluation.md](./docs/evaluation.md) | 论文 §5 度量定义；风险指标须与授权效用同时报告 |
-| 找相关工作 | [docs/taxonomy.md](./docs/taxonomy.md) 各子类代表工作 | 论文完整参考文献 |
+| 找相关工作 | [docs/technical-routes.zh-CN.md](./docs/technical-routes.zh-CN.md) —— §4 全部引用文献 | [docs/taxonomy.md](./docs/taxonomy.md) 了解各子类的机制定位 |
 
 ```
 .
@@ -138,8 +160,10 @@
 ├── README.zh-CN.md           # 本文件
 ├── docs/
 │   ├── taxonomy.md           # 六类路线 × 十四个子类
+│   ├── technical-routes.md   # §4 全部引用文献（英）
+│   ├── technical-routes.zh-CN.md  # §4 全部引用文献（中）
 │   └── evaluation.md         # 评测维度、度量、测试床与报告陷阱
-├── assets/                   # Logo 与文中插图
+├── assets/                   # Logo、§1–§4 插图与雷达对比图
 ├── Survey_Paper_en_acmart.pdf
 ├── Survey_Paper.pdf
 ├── CITATION.cff

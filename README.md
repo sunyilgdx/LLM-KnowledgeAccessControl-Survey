@@ -30,6 +30,7 @@ A taxonomy, an end-to-end control framework, and an evaluation baseline for perm
 - [What is knowledge access control?](#what-is-knowledge-access-control)
 - [The end-to-end view](#the-end-to-end-view)
 - [Taxonomy at a glance](#taxonomy-at-a-glance)
+- [Paper list by route](#paper-list-by-route)
 - [Comparative analysis](#comparative-analysis)
 - [Evaluation at a glance](#evaluation-at-a-glance)
 - [Open challenges](#open-challenges)
@@ -93,6 +94,27 @@ Fourteen subcategories are described in detail — with mechanism, representativ
   <sub><b>Figure.</b> Why object-boundary access control does not transfer to LLMs, and what replaces it (paper §1, §3).</sub>
 </div>
 
+## Paper list by route
+
+Every study behind the taxonomy is collected in **[docs/technical-routes.md](./docs/technical-routes.md)** (中文版: **[docs/technical-routes.zh-CN.md](./docs/technical-routes.zh-CN.md)**): **110 citations** resolving to **101 unique papers**, one section per route, ordered as they are cited in §4, each accompanied by the mechanism schematic that appears in the paper.
+
+<div align="center">
+  <img src="./assets/fig4-taxonomy.png" width="100%" alt="Taxonomy of LLM knowledge access control techniques">
+  <br>
+  <sub><b>Figure.</b> The fourteen subcategories, grouped by the substrate each route acts on (paper Figure 4).</sub>
+</div>
+
+| Route | Mechanism schematic | Papers |
+|---|---|---:|
+| 1. Parameter and representation control | [Fig. 5](./assets/fig5-parameter-control.png) · [Fig. 6](./assets/fig6-representation-intervention.png) | 28 |
+| 2. Prompt-based control | [Fig. 7](./assets/fig7-prompt-engineering.png) | 15 |
+| 3. Authorization decisions | [Fig. 8](./assets/fig8-authorization-decision.png) | 11 |
+| 4. Permission-conditioned fine-tuning | [Fig. 9](./assets/fig9-permission-tuning.png) | 16 |
+| 5. Permission-aware output control | [Fig. 10](./assets/fig10-output-control.png) | 21 |
+| 6. Retrieval-pipeline control | [Fig. 11](./assets/fig11-rag-control.png) | 19 |
+
+A paper that the survey cites along several routes appears in each of them, so the per-route counts sum to more than the number of unique works. Entries are generated from `reference.bib`, so titles, venues, and links stay in sync with the manuscript.
+
 ## Comparative analysis
 
 The six routes are compared qualitatively along **four performance dimensions** (control effectiveness, authorized utility, adversarial robustness, deployment efficiency) and **two system properties** (policy flexibility, auditability), rated on a common five-level scale across 14 subcategories. Scores express context-dependent strengths and limitations; they are not benchmark results.
@@ -131,7 +153,7 @@ Metric definitions, representative testbeds (role-annotated instructions, OrgAcc
 | New to the problem | [Figure 1](./assets/fig1-background.png) and [Figure 2](./assets/fig2-concept-boundary.png) | §1–§2 of the [paper](./Survey_Paper_en_acmart.pdf) |
 | Designing a system | [docs/taxonomy.md](./docs/taxonomy.md) | §4.7 comparative analysis, then [the radar](./assets/fig-radar.png) to shortlist routes |
 | Building an evaluation | [docs/evaluation.md](./docs/evaluation.md) | §5 metric definitions; report authorized utility alongside risk |
-| Looking for related work | [docs/taxonomy.md](./docs/taxonomy.md) representative-work entries | Full bibliography in the [paper](./Survey_Paper_en_acmart.pdf) |
+| Looking for related work | [docs/technical-routes.md](./docs/technical-routes.md) — full list of the papers behind §4 | [docs/taxonomy.md](./docs/taxonomy.md) for how each group is characterised |
 
 ```
 .
@@ -139,8 +161,9 @@ Metric definitions, representative testbeds (role-annotated instructions, OrgAcc
 ├── README.zh-CN.md           # 中文导读
 ├── docs/
 │   ├── taxonomy.md           # six routes × fourteen subcategories
+│   ├── technical-routes.md   # every paper cited in §4, one section per route
 │   └── evaluation.md         # dimensions, metrics, testbeds, reporting traps
-├── assets/                   # mascot logo and figures used above
+├── assets/                   # mascot logo, figures of §1–§4, radar comparison
 ├── Survey_Paper_en_acmart.pdf
 ├── Survey_Paper.pdf
 ├── CITATION.cff

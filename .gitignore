@@ -1,0 +1,22 @@
+# OS and editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*~
+
+# LaTeX intermediates (relevant if paper sources are added later)
+*.aux
+*.log
+*.out
+*.toc
+*.bcf
+*.blg
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python scratch
+__pycache__/
+*.pyc
