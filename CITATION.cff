@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this survey, its taxonomy, or its figures, please cite it as below."
+title: "Knowledge Access Control for Large Language Models: A Survey"
+abstract: >-
+  Unlike conventional information systems and databases, large language models (LLMs) encode
+  knowledge in parameters or access external resources dynamically at inference time, making
+  protected objects difficult to delimit and address. This survey examines the conceptual
+  boundaries, control stages, technical approaches, and evaluation of knowledge access control
+  (KAC) within an end-to-end framework spanning authorization, authentication, enforcement, and
+  auditing, and classifies methods into six technical routes.
+type: article
+authors:
+  - name: "<Author list - replace before publishing>"
+year: 2026
+version: "0.1"
+date-released: "2026-11-20"
+license: CC-BY-4.0
+repository-code: "https://github.com/<username>/<repository>"
+keywords:
+  - knowledge access control
+  - large language models
+  - access control
+  - retrieval-augmented generation
+  - privacy
+  - security
