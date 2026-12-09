@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="./assets/logo-llama-access-control.png" width="120" alt="KAC mascot: a bespectacled llama wearing an ACCESS CONTROL badge and working at a laptop">
-
-# Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques
+# <img src="./assets/logo-llama-access-control.png" width="96" align="middle" alt="KAC mascot: a bespectacled llama wearing an ACCESS CONTROL badge and working at a laptop"> Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques
 
 **Who is allowed to make the model say what?**
 

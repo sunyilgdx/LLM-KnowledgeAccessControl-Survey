@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="./assets/logo-llama-access-control.png" width="120" alt="KAC 吉祥物：戴眼镜、挂 ACCESS CONTROL 工牌、对着笔记本电脑工作的羊驼">
-
-# 大语言模型知识访问控制：基础、框架与技术
+# <img src="./assets/logo-llama-access-control.png" width="96" align="middle" alt="KAC 吉祥物：戴眼镜、挂 ACCESS CONTROL 工牌、对着笔记本电脑工作的羊驼"> 大语言模型知识访问控制：基础、框架与技术
 
 **谁有权让模型说出什么？**
 
