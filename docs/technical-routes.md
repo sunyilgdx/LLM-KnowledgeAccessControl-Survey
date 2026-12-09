@@ -1,6 +1,6 @@
 # Technical Routes — Paper List
 
-Every paper cited in §4 of *Knowledge Access Control for Large Language Models: A Survey*: **110 citations** covering **101 unique papers**, grouped into six technical routes and fourteen subcategories, with the mechanism schematics that accompany each route in the manuscript.
+Every paper cited in §4 of *Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques*: **113 citations** covering **103 unique papers**, grouped into six technical routes and fourteen subcategories, with the mechanism schematics that accompany each route in the manuscript.
 
 <p align="center">
 <img src="../assets/fig4-taxonomy.png" alt="Taxonomy of LLM knowledge access control techniques" width="100%"/>
@@ -15,18 +15,18 @@ The same figure is Figure 4 of the paper. The fourteen leaves it shows are exact
 | Route | Subcategories | Papers | Figures |
 |---|---|---:|---|
 | [1. Parameter and Representation Control](#1-parameter-and-representation-control) | Parameter control · Representation intervention | 28 | Fig. 5, Fig. 6 |
-| [2. Prompt-Based Control](#2-prompt-based-control) | Permission context injection · Instruction structuring | 15 | Fig. 7 |
+| [2. Prompt-Based Control](#2-prompt-based-control) | Permission context injection · Instruction structuring | 16 | Fig. 7 |
 | [3. Authorization Decisions](#3-authorization-decisions) | Discriminative decisions · Generative reasoning · Policy-enhanced verification | 11 | Fig. 8 |
 | [4. Permission-Conditioned Fine-Tuning](#4-permission-conditioned-fine-tuning) | Explicit authorization conditions · Implicit authorization signals | 16 | Fig. 9 |
-| [5. Permission-Aware Output Control](#5-permission-aware-output-control) | In-generation intervention · Post-generation review | 21 | Fig. 10 |
-| [6. Retrieval-Pipeline Control](#6-retrieval-pipeline-control) | Index and retrieval control · Context construction · Derived disclosure control | 19 | Fig. 11 |
+| [5. Permission-Aware Output Control](#5-permission-aware-output-control) | In-generation intervention · Post-generation review | 22 | Fig. 10 |
+| [6. Retrieval-Pipeline Control](#6-retrieval-pipeline-control) | Index and retrieval control · Context construction · Derived disclosure control | 20 | Fig. 11 |
 | [7. Comparative Analysis](#7-comparative-analysis) | Six-dimensional scoring | — | Fig. 12 |
-| | **Total** | **110** | Figs. 4–12 |
+| | **Total** | **113** | Figs. 4–12 |
 
 ## How to read the list
 
 - Routes follow the paper's order (§4.1–§4.6). Each subcategory opens with its mechanism in one paragraph, taken from the manuscript.
-- A paper appears under every subcategory where the survey uses it as evidence, so 110 citations resolve to 101 unique works. Repeated entries mark works that span several enforcement points.
+- A paper appears under every subcategory where the survey uses it as evidence, so 113 citations resolve to 103 unique works. Repeated entries mark works that span several enforcement points.
 - Entries are ordered as they are first cited in the manuscript, not alphabetically, so the list can be read top to bottom.
 - Links point to the version recorded in `reference.bib`; each entry is generated from that file, so titles, venues, and years stay in sync with the paper.
 
@@ -92,7 +92,7 @@ Authorization states constrain inference-time hidden representations through shi
 
 ## 2. Prompt-Based Control
 
-*Paper §4.2 · 15 citations*
+*Paper §4.2 · 16 citations*
 
 No weight changes, so policy updates are cheap and black-box services stay usable. The cost is that enforcement rests entirely on instruction following.
 
@@ -108,7 +108,7 @@ Authentication and authorization results are expressed in the prompt itself: rol
 - NeMo Guardrails: "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails". Traian Rebedea et al. EMNLP 2023. [Paper](https://aclanthology.org/2023.emnlp-demo.40/)
 - Encrypted Prompt: "Encrypted Prompt: Securing LLM Applications Against Unauthorized Actions". Shih-Han Chan. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2503.23250)
 
-### 2.2 Instruction Structuring · 8 papers
+### 2.2 Instruction Structuring · 9 papers
 
 Trusted control information is separated from untrusted input, so instruction override, permission spoofing, and access-control bypass become harder to mount.
 
@@ -116,6 +116,7 @@ Trusted control information is separated from untrusted input, so instruction ov
 - Prepared Statements: "On automated prepared statement generation to remove SQL injection vulnerabilities". Stephen Thomas et al. Information and Software Technology 2009. [Paper](https://doi.org/10.1016/j.infsof.2008.08.002)
 - StruQ: "StruQ: Defending against prompt injection with structured queries". Sizhe Chen et al. USENIX Security 2025. [Paper](https://www.usenix.org/conference/usenixsecurity25/presentation/chen-sizhe)
 - Spotlighting: "Defending against indirect prompt injection attacks with spotlighting". Keegan Hines et al. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2403.14720)
+- AgentSecBench: "AgentSecBench: Measuring prompt injection, privacy leakage, and tool-use integrity in LLM agents". Faruk Alpay and Taylan Alpay. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2605.26269)
 - HMAC: "Keying hash functions for message authentication". Mihir Bellare et al. CRYPTO 1996. [Paper](https://doi.org/10.1007/3-540-68697-5_1)
 - FATH: "FATH: Authentication-based test-time defense against indirect prompt injection attacks". Jiongxiao Wang et al. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2410.21492)
 - Prompt Fencing: "Prompt fencing: A cryptographic approach to establishing security boundaries in large language model prompts". Steven Peh. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2511.19727)
@@ -211,14 +212,15 @@ Permission conditions stay implicit - random keys, identity cues, or special tok
 
 ## 5. Permission-Aware Output Control
 
-*Paper §4.5 · 21 citations*
+*Paper §4.5 · 22 citations*
 
 The last line of defence: it assumes no earlier stage can be fully trusted and inspects what is actually about to be said.
 
-### 5.1 In-generation Intervention · 11 papers
+### 5.1 In-generation Intervention · 12 papers
 
 Enforcement moves into response formation, constraining candidate tokens, internal representations, or generation trajectories.
 
+- PCC-SQL: "Policy-conditioned constrained decoding for column-level access control in Text-to-SQL". Ryoto Miyamoto et al. AACL 2026. [Paper](https://aclanthology.org/2026.aacl-long.239/)
 - DExperts: "DExperts: Decoding-time controlled text generation with experts and anti-experts". Alisa Liu et al. ACL 2021. [Paper](https://doi.org/10.18653/v1/2021.acl-long.522)
 - NeuroLogic A*esque: "NeuroLogic A*esque decoding: Constrained text generation with lookahead heuristics". Ximing Lu et al. NAACL 2022. [Paper](https://doi.org/10.18653/v1/2022.naacl-main.57)
 - CBF-LLM: "CBF-LLM: Safe control for LLM alignment". Yuya Miyaoka and Masaki Inoue. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2408.15625)
@@ -256,11 +258,11 @@ Unauthorized content is identified before delivery using trusted identity, prote
 
 ## 6. Retrieval-Pipeline Control
 
-*Paper §4.6 · 19 citations*
+*Paper §4.6 · 20 citations*
 
 The only route whose protected objects keep explicit resource boundaries, which is why fine-grained, IAM-compatible control is realistic here and hard elsewhere.
 
-### 6.1 Index and Retrieval Control · 11 papers
+### 6.1 Index and Retrieval Control · 12 papers
 
 Documents, passages, or fields are filtered by subject and resource permissions before they enter the model context.
 
@@ -270,6 +272,7 @@ Documents, passages, or fields are filtered by subject and resource permissions 
 - IAM-PermRAG: "Permission-Aware RAG: Identity and Access Management (IAM)-Based Access Filtering in Multi-Resource Environments". Jooyoung Jeong and Sang-Goo Lee. IEEE Access 2025. [Paper](https://doi.org/10.1109/ACCESS.2025.3628960)
 - AFR: "Authorization-First Retrieval: Enforcing Least Privilege in Multi-Agent RAG Systems". Rohith Namboothiri. TrustNLP 2026. [Paper](https://aclanthology.org/2026.trustnlp-main.15/)
 - MT-Isolation: "Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use". Francisco Javier Arceo and Varsha Prasad Narsing. CAIS 2026. [Paper](https://arxiv.org/abs/2605.05287)
+- AgentSecBench: "AgentSecBench: Measuring prompt injection, privacy leakage, and tool-use integrity in LLM agents". Faruk Alpay and Taylan Alpay. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2605.26269)
 - Governed LLM Interfaces: "Governed LLM Interfaces for Enterprise Data Access: Chat-Based Querying with Policy Constraints". Sivadeep Katangoori et al. arXiv preprint 2025. [Paper](https://lajispr.org/index.php/publication/article/view/92)
 - GAC: "Key-Parametrized Embeddings for Access Control in Retrieval-Augmented Generation". Théo Thuillier et al. COMPSAC 2026. [Paper](https://doi.org/10.1109/COMPSAC69091.2026.00386)
 - HoneyBee: "HONEYBEE: Efficient Role-Based Access Control for Vector Databases via Dynamic Partitioning". Hongbin Zhong et al. PACMMOD 2026. [Paper](https://doi.org/10.1145/3786625)
@@ -320,7 +323,7 @@ The fourteen subcategories are scored on six dimensions — access-control stren
 - [Taxonomy of LLM Knowledge Access Control](taxonomy.md) — the conceptual structure of §4, with mechanisms, strengths, and failure modes.
 - [Evaluation landscape](evaluation.md) — resources, metrics, and benchmarks of §5.
 - [中文版：技术路线论文清单](technical-routes.zh-CN.md) — the same list in Chinese.
-- [Survey_Paper_en_acmart.pdf](../Survey_Paper_en_acmart.pdf) — the full manuscript.
+- [KAC_Paper_en_acmart.pdf](../KAC_Paper_en_acmart.pdf) — the full manuscript.
 - Citation metadata: [CITATION.cff](../CITATION.cff).
 
 ---

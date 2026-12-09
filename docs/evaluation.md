@@ -1,6 +1,6 @@
 # Evaluation Reference for LLM Knowledge Access Control
 
-Distilled from **Knowledge Access Control for Large Language Models: A Survey** (paper §4.7, §5).
+Distilled from **Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques** (paper §4.7, §5).
 
 Evaluation in KAC answers two questions at once:
 

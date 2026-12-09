@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this survey, its taxonomy, or its figures, please cite it as below."
-title: "Knowledge Access Control for Large Language Models: A Survey"
+title: "Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques"
 abstract: >-
   Unlike conventional information systems and databases, large language models (LLMs) encode
   knowledge in parameters or access external resources dynamically at inference time, making
@@ -10,12 +10,46 @@ abstract: >-
   auditing, and classifies methods into six technical routes.
 type: article
 authors:
-  - name: "<Author list - replace before publishing>"
+  - family-names: Sun
+    given-names: Yi
+    orcid: "https://orcid.org/0000-0002-8293-4709"
+    affiliation: "National University of Defense Technology; National Key Laboratory of Big Data and Decision"
+    email: sunyi_lgdx@sina.com
+  - family-names: Zheng
+    given-names: Yu
+    orcid: "https://orcid.org/0000-0001-5050-2779"
+    affiliation: "Army Engineering University of PLA"
+    email: zhengyu87@outlook.com
+  - family-names: Wu
+    given-names: Zhengya
+    orcid: "https://orcid.org/0009-0000-6959-5098"
+    affiliation: "National University of Defense Technology; National Key Laboratory of Big Data and Decision"
+    email: wuzhenya23@nudt.edu.cn
+  - family-names: Ding
+    given-names: Kun
+    orcid: "https://orcid.org/0009-0007-1641-4151"
+    affiliation: "National University of Defense Technology; National Key Laboratory of Big Data and Decision"
+    email: dingkun18@nudt.edu.cn
+  - family-names: Ma
+    given-names: Xinjian
+    orcid: "https://orcid.org/0000-0002-0845-6710"
+    affiliation: "Advanced Institute of Big Data; National Key Laboratory of Data Space Technology and System"
+    email: maxinjian@pku.edu.cn
+  - family-names: Hao
+    given-names: Wenning
+    orcid: "https://orcid.org/0000-0002-1526-7889"
+    affiliation: "Army Engineering University of PLA"
+    email: hwnbox@aeu.edu.cn
+  - family-names: Zhang
+    given-names: Yujian
+    orcid: "https://orcid.org/0000-0002-9531-9828"
+    affiliation: "Southeast University"
+    email: yjzhang@seu.edu.cn
 year: 2026
-version: "0.1"
-date-released: "2026-11-20"
+version: "0.2"
+date-released: "2026-12-09"
 license: CC-BY-4.0
-repository-code: "https://github.com/<username>/<repository>"
+repository-code: "https://github.com/sunyilgdx/LLM-KnowledgeAccessControl-Survey"
 keywords:
   - knowledge access control
   - large language models

@@ -1,6 +1,6 @@
 # Taxonomy of LLM Knowledge Access Control
 
-A technical reference distilled from **Knowledge Access Control for Large Language Models: A Survey** (paper §4).
+A technical reference distilled from **Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques** (paper §4).
 
 The taxonomy classifies work by **principal enforcement mechanism**, not by application domain. Two axes matter:
 

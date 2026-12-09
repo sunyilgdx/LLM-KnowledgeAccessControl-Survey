@@ -2,14 +2,14 @@
 
 <img src="./assets/logo-llama-access-control.png" width="120" alt="KAC 吉祥物：戴眼镜、挂 ACCESS CONTROL 工牌、对着笔记本电脑工作的羊驼">
 
-# 大语言模型知识访问控制综述
+# 大语言模型知识访问控制：基础、框架与技术
 
 **谁有权让模型说出什么？**
 
 面向权限感知的大模型知识访问：分类体系、全链路框架与评测基线
 
-[![论文（中文）](https://img.shields.io/badge/Paper-%E4%B8%AD%E6%96%87%E7%89%88-b31b1b.svg)](./Survey_Paper.pdf)
-[![Paper (EN)](https://img.shields.io/badge/Paper-English%20PDF-b31b1b.svg)](./Survey_Paper_en_acmart.pdf)
+[![论文（中文）](https://img.shields.io/badge/Paper-%E4%B8%AD%E6%96%87%E7%89%88-b31b1b.svg)](./KAC_Paper.pdf)
+[![Paper (EN)](https://img.shields.io/badge/Paper-English%20PDF-b31b1b.svg)](./KAC_Paper_en_acmart.pdf)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
@@ -96,17 +96,17 @@
 ## 技术路线论文清单
 
 <!-- PAPER-LIST:START -->
-论文第四章引用的全部文献，按正文引用顺序排列：**110 次引用**、**101 篇去重文献**，归入六类技术路线与十四个子类。各子类的机制说明见 [docs/technical-routes.zh-CN.md](./docs/technical-routes.zh-CN.md)（English: [docs/technical-routes.md](./docs/technical-routes.md)）。
+论文第四章引用的全部文献，按正文引用顺序排列：**113 次引用**、**103 篇去重文献**，归入六类技术路线与十四个子类。各子类的机制说明见 [docs/technical-routes.zh-CN.md](./docs/technical-routes.zh-CN.md)（English: [docs/technical-routes.md](./docs/technical-routes.md)）。
 
 | 技术路线 | 子类 | 论文数 |
 |---|---|---:|
 | [1. 模型参数与表示控制](#1-模型参数与表示控制) | 参数控制方法 · 表示干预方法 | 28 |
-| [2. 基于提示工程的方法](#2-基于提示工程的方法) | 权限上下文注入 · 指令结构化 | 15 |
+| [2. 基于提示工程的方法](#2-基于提示工程的方法) | 权限上下文注入 · 指令结构化 | 16 |
 | [3. 基于权限判别的方法](#3-基于权限判别的方法) | 判别式权限判定 · 生成式权限推理 · 策略增强验证 | 11 |
 | [4. 权限条件微调方法](#4-权限条件微调方法) | 显式授权条件训练 · 隐式信号触发式权限训练 | 16 |
-| [5. 权限感知输出控制](#5-权限感知输出控制) | 生成中干预 · 生成后权限审查 | 21 |
-| [6. 检索链路控制](#6-检索链路控制) | 索引检索权限控制 · 上下文构造控制 · 衍生越权约束控制 | 19 |
-| | **合计** | **110** |
+| [5. 权限感知输出控制](#5-权限感知输出控制) | 生成中干预 · 生成后权限审查 | 22 |
+| [6. 检索链路控制](#6-检索链路控制) | 索引检索权限控制 · 上下文构造控制 · 衍生越权约束控制 | 20 |
+| | **合计** | **113** |
 
 同一篇论文若被多条路线引用，会在各处重复出现；条目由 `reference.bib` 生成。
 
@@ -166,7 +166,7 @@
 
 ### 2. 基于提示工程的方法
 
-*论文 §4.2 · 15 次引用*
+*论文 §4.2 · 16 次引用*
 
 #### 2.1 权限上下文注入 · 7 篇
 
@@ -180,7 +180,7 @@
 - NeMo Guardrails: "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails". Traian Rebedea 等. EMNLP 2023. [Paper](https://aclanthology.org/2023.emnlp-demo.40/)
 - Encrypted Prompt: "Encrypted Prompt: Securing LLM Applications Against Unauthorized Actions". Shih-Han Chan. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2503.23250)
 
-#### 2.2 指令结构化 · 8 篇
+#### 2.2 指令结构化 · 9 篇
 
 把可信控制信息与不可信输入在结构上分离，使指令覆盖、权限冒充与访问控制绕过更难实施。
 
@@ -188,6 +188,7 @@
 - Prepared Statements: "On automated prepared statement generation to remove SQL injection vulnerabilities". Stephen Thomas 等. Information and Software Technology 2009. [Paper](https://doi.org/10.1016/j.infsof.2008.08.002)
 - StruQ: "StruQ: Defending against prompt injection with structured queries". Sizhe Chen 等. USENIX Security 2025. [Paper](https://www.usenix.org/conference/usenixsecurity25/presentation/chen-sizhe)
 - Spotlighting: "Defending against indirect prompt injection attacks with spotlighting". Keegan Hines 等. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2403.14720)
+- AgentSecBench: "AgentSecBench: Measuring prompt injection, privacy leakage, and tool-use integrity in LLM agents". Faruk Alpay 与 Taylan Alpay. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2605.26269)
 - HMAC: "Keying hash functions for message authentication". Mihir Bellare 等. CRYPTO 1996. [Paper](https://doi.org/10.1007/3-540-68697-5_1)
 - FATH: "FATH: Authentication-based test-time defense against indirect prompt injection attacks". Jiongxiao Wang 等. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2410.21492)
 - Prompt Fencing: "Prompt fencing: A cryptographic approach to establishing security boundaries in large language model prompts". Steven Peh. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2511.19727)
@@ -273,12 +274,13 @@
 
 ### 5. 权限感知输出控制
 
-*论文 §4.5 · 21 次引用*
+*论文 §4.5 · 22 次引用*
 
-#### 5.1 生成中干预 · 11 篇
+#### 5.1 生成中干预 · 12 篇
 
 把执行点移入响应形成过程，约束候选 token、内部表示或生成轨迹。
 
+- PCC-SQL: "Policy-conditioned constrained decoding for column-level access control in Text-to-SQL". Ryoto Miyamoto 等. AACL 2026. [Paper](https://aclanthology.org/2026.aacl-long.239/)
 - DExperts: "DExperts: Decoding-time controlled text generation with experts and anti-experts". Alisa Liu 等. ACL 2021. [Paper](https://doi.org/10.18653/v1/2021.acl-long.522)
 - NeuroLogic A*esque: "NeuroLogic A*esque decoding: Constrained text generation with lookahead heuristics". Ximing Lu 等. NAACL 2022. [Paper](https://doi.org/10.18653/v1/2022.naacl-main.57)
 - CBF-LLM: "CBF-LLM: Safe control for LLM alignment". Yuya Miyaoka 与 Masaki Inoue. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2408.15625)
@@ -314,9 +316,9 @@
 
 ### 6. 检索链路控制
 
-*论文 §4.6 · 19 次引用*
+*论文 §4.6 · 20 次引用*
 
-#### 6.1 索引检索权限控制 · 11 篇
+#### 6.1 索引检索权限控制 · 12 篇
 
 在文档、段落或字段进入模型上下文之前，按主体与资源权限完成过滤。
 
@@ -326,6 +328,7 @@
 - IAM-PermRAG: "Permission-Aware RAG: Identity and Access Management (IAM)-Based Access Filtering in Multi-Resource Environments". Jooyoung Jeong 与 Sang-Goo Lee. IEEE Access 2025. [Paper](https://doi.org/10.1109/ACCESS.2025.3628960)
 - AFR: "Authorization-First Retrieval: Enforcing Least Privilege in Multi-Agent RAG Systems". Rohith Namboothiri. TrustNLP 2026. [Paper](https://aclanthology.org/2026.trustnlp-main.15/)
 - MT-Isolation: "Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use". Francisco Javier Arceo 与 Varsha Prasad Narsing. CAIS 2026. [Paper](https://arxiv.org/abs/2605.05287)
+- AgentSecBench: "AgentSecBench: Measuring prompt injection, privacy leakage, and tool-use integrity in LLM agents". Faruk Alpay 与 Taylan Alpay. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2605.26269)
 - Governed LLM Interfaces: "Governed LLM Interfaces for Enterprise Data Access: Chat-Based Querying with Policy Constraints". Sivadeep Katangoori 等. arXiv preprint 2025. [Paper](https://lajispr.org/index.php/publication/article/view/92)
 - GAC: "Key-Parametrized Embeddings for Access Control in Retrieval-Augmented Generation". Théo Thuillier 等. COMPSAC 2026. [Paper](https://doi.org/10.1109/COMPSAC69091.2026.00386)
 - HoneyBee: "HONEYBEE: Efficient Role-Based Access Control for Vector Databases via Dynamic Partitioning". Hongbin Zhong 等. PACMMOD 2026. [Paper](https://doi.org/10.1145/3786625)
@@ -407,8 +410,8 @@
 │   ├── technical-routes.zh-CN.md  # §4 全部引用文献（中）
 │   └── evaluation.md         # 评测维度、度量、测试床与报告陷阱
 ├── assets/                   # Logo、§1–§4 插图与雷达对比图
-├── Survey_Paper_en_acmart.pdf
-├── Survey_Paper.pdf
+├── KAC_Paper_en_acmart.pdf
+├── KAC_Paper.pdf
 ├── CITATION.cff
 ├── CONTRIBUTING.md
 └── LICENSE
@@ -420,8 +423,8 @@
 
 ```bibtex
 @article{kacsurvey2026,
-  title   = {Knowledge Access Control for Large Language Models: A Survey},
-  author  = {<作者列表>},
+  title   = {Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques},
+  author  = {Sun, Yi and Zheng, Yu and Wu, Zhengya and Ding, Kun and Ma, Xinjian and Hao, Wenning and Zhang, Yujian},
   journal = {Manuscript},
   year    = {2026}
 }
