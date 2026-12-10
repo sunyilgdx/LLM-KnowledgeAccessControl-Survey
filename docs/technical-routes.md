@@ -25,7 +25,7 @@ The same figure is Figure 4 of the paper. The fourteen leaves it shows are exact
 
 ## How to read the list
 
-- Routes follow the paper's order (§4.1–§4.6). Each subcategory opens with its mechanism in one paragraph, taken from the manuscript.
+- Routes follow the paper's order (§4.1–§4.6). Each subcategory opens with its mechanism schematic, followed by the one-paragraph description taken from the manuscript.
 - A paper appears under every subcategory where the survey uses it as evidence, so 113 citations resolve to 103 unique works. Repeated entries mark works that span several enforcement points.
 - Entries are ordered as they are first cited in the manuscript, not alphabetically, so the list can be read top to bottom.
 - Links point to the version recorded in `reference.bib`; each entry is generated from that file, so titles, venues, and years stay in sync with the paper.
@@ -39,6 +39,12 @@ The same figure is Figure 4 of the paper. The fourteen leaves it shows are exact
 The only family that can constrain parametric knowledge without an external filter, and therefore the only one usable when the model must run offline or be distributed.
 
 ### 1.1 Parameter Control · 17 papers
+
+<p align="center">
+<img src="../assets/fig5-parameter-control.png" alt="Schematic of parameter control methods" width="100%"/>
+</p>
+
+<sub><i>Figure 5 — Schematic of parameter control methods</i></sub>
 
 Authorization decisions are mapped onto model components or computation paths: which module loads, which experts route, whether a locked parameter set decrypts. Three implementation patterns appear in the literature: module composition, expert routing, and weight locking.
 
@@ -60,13 +66,13 @@ Authorization decisions are mapped onto model components or computation paths: w
 - SECNEURON: "SECNEURON: Reliable and flexible abuse control in local LLMs via hybrid neuron encryption". Zhiqiang Wang et al. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2506.05242)
 - Public/Private Capability Split: "Toward open weight models without risks: Separating public and private capabilities in LLMs". Charbel El Feghali et al. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2606.21638)
 
+### 1.2 Representation Intervention · 11 papers
+
 <p align="center">
-<img src="../assets/fig5-parameter-control.png" alt="Schematic of parameter control methods" width="100%"/>
+<img src="../assets/fig6-representation-intervention.png" alt="Schematic of representation intervention methods" width="100%"/>
 </p>
 
-<sub><i>Figure 5 — Schematic of parameter control methods</i></sub>
-
-### 1.2 Representation Intervention · 11 papers
+<sub><i>Figure 6 — Schematic of representation intervention methods</i></sub>
 
 Authorization states constrain inference-time hidden representations through shifts, projections, gates, or reference-state guidance, limiting the activation and disclosure of unauthorized knowledge.
 
@@ -82,17 +88,17 @@ Authorization states constrain inference-time hidden representations through shi
 - Category-wise Steering: "Towards inference-time category-wise safety steering for large language models". Amrita Bhattacharjee et al. NeurIPS 2024 Workshops: SafeGenAI. [Paper](https://mlanthology.org/neuripsw/2024/bhattacharjee2024neuripsw-inferencetime/)
 - Feature Induction: "Identifying and manipulating personality traits in LLMs through activation engineering". Rumi Allbert et al. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2412.10427)
 
-<p align="center">
-<img src="../assets/fig6-representation-intervention.png" alt="Schematic of representation intervention methods" width="100%"/>
-</p>
-
-<sub><i>Figure 6 — Schematic of representation intervention methods</i></sub>
-
 ---
 
 ## 2. Prompt-Based Control
 
 *Paper §4.2 · 16 citations*
+
+<p align="center">
+<img src="../assets/fig7-prompt-engineering.png" alt="Schematic of prompt-based control methods (spans 2.1 and 2.2)" width="100%"/>
+</p>
+
+<sub><i>Figure 7 — Schematic of prompt-based control methods (spans 2.1 and 2.2)</i></sub>
 
 No weight changes, so policy updates are cheap and black-box services stay usable. The cost is that enforcement rests entirely on instruction following.
 
@@ -122,17 +128,17 @@ Trusted control information is separated from untrusted input, so instruction ov
 - Prompt Fencing: "Prompt fencing: A cryptographic approach to establishing security boundaries in large language model prompts". Steven Peh. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2511.19727)
 - PPA: "To protect the LLM agent against the prompt injection attack with polymorphic prompt". Zhilong Wang et al. DSN-S 2025. [Paper](https://doi.org/10.1109/dsn-s65789.2025.00037)
 
-<p align="center">
-<img src="../assets/fig7-prompt-engineering.png" alt="Schematic of prompt-based control methods (spans 2.1 and 2.2)" width="100%"/>
-</p>
-
-<sub><i>Figure 7 — Schematic of prompt-based control methods (spans 2.1 and 2.2)</i></sub>
-
 ---
 
 ## 3. Authorization Decisions
 
 *Paper §4.3 · 11 citations*
+
+<p align="center">
+<img src="../assets/fig8-authorization-decision.png" alt="Schematic of authorization decision methods (spans 3.1 to 3.3)" width="100%"/>
+</p>
+
+<sub><i>Figure 8 — Schematic of authorization decision methods (spans 3.1 to 3.3)</i></sub>
 
 This route decouples "is this permitted?" from "produce an answer", which is what makes it auditable and reusable across enforcement points.
 
@@ -162,17 +168,17 @@ Authorization is strengthened by external policy evidence or independent checks 
 - DePLOI: "DePLOI: Applying NL2SQL to synthesize and audit database access control". Pranav Subramaniam and Sanjay Krishnan. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2402.07332)
 - BDI Authorization: "BDI Agent-Based Access Control Reasoning for Multimodal Retrieval-Augmented Generation". Halil Yesil et al. FLAIRS 2026. [Paper](https://doi.org/10.32473/flairs.39.1.141759)
 
-<p align="center">
-<img src="../assets/fig8-authorization-decision.png" alt="Schematic of authorization decision methods (spans 3.1 to 3.3)" width="100%"/>
-</p>
-
-<sub><i>Figure 8 — Schematic of authorization decision methods (spans 3.1 to 3.3)</i></sub>
-
 ---
 
 ## 4. Permission-Conditioned Fine-Tuning
 
 *Paper §4.4 · 16 citations*
+
+<p align="center">
+<img src="../assets/fig9-permission-tuning.png" alt="Schematic of permission-conditioned fine-tuning (spans 4.1 and 4.2)" width="100%"/>
+</p>
+
+<sub><i>Figure 9 — Schematic of permission-conditioned fine-tuning (spans 4.1 and 4.2)</i></sub>
 
 Authorization signals are internalized so that the model behaves differently without being reminded, trading flexibility for robustness.
 
@@ -202,17 +208,17 @@ Permission conditions stay implicit - random keys, identity cues, or special tok
 - BackdoorAlign: "BackdoorAlign: Mitigating Fine-tuning based Jailbreak Attack with Backdoor Enhanced Safety Alignment". Jiongxiao Wang et al. NeurIPS 2024. [Paper](https://doi.org/10.52202/079017-0169)
 - B4G: "Backdoor4Good: Benchmarking beneficial uses of backdoors in LLMs". Yige Li et al. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2603.07452)
 
-<p align="center">
-<img src="../assets/fig9-permission-tuning.png" alt="Schematic of permission-conditioned fine-tuning (spans 4.1 and 4.2)" width="100%"/>
-</p>
-
-<sub><i>Figure 9 — Schematic of permission-conditioned fine-tuning (spans 4.1 and 4.2)</i></sub>
-
 ---
 
 ## 5. Permission-Aware Output Control
 
 *Paper §4.5 · 22 citations*
+
+<p align="center">
+<img src="../assets/fig10-output-control.png" alt="Schematic of permission-aware output control (spans 5.1 and 5.2)" width="100%"/>
+</p>
+
+<sub><i>Figure 10 — Schematic of permission-aware output control (spans 5.1 and 5.2)</i></sub>
 
 The last line of defence: it assumes no earlier stage can be fully trusted and inspects what is actually about to be said.
 
@@ -248,17 +254,17 @@ Unauthorized content is identified before delivery using trusted identity, prote
 - NeMo Guardrails: "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails". Traian Rebedea et al. EMNLP 2023. [Paper](https://aclanthology.org/2023.emnlp-demo.40/)
 - INTACT: "Truthful text sanitization guided by inference attacks". Ildikó Pilán et al. Applied Soft Computing 2025. [Paper](https://doi.org/10.1016/j.asoc.2025.114013)
 
-<p align="center">
-<img src="../assets/fig10-output-control.png" alt="Schematic of permission-aware output control (spans 5.1 and 5.2)" width="100%"/>
-</p>
-
-<sub><i>Figure 10 — Schematic of permission-aware output control (spans 5.1 and 5.2)</i></sub>
-
 ---
 
 ## 6. Retrieval-Pipeline Control
 
 *Paper §4.6 · 20 citations*
+
+<p align="center">
+<img src="../assets/fig11-rag-control.png" alt="Schematic of retrieval-pipeline control (spans 6.1 to 6.3)" width="100%"/>
+</p>
+
+<sub><i>Figure 11 — Schematic of retrieval-pipeline control (spans 6.1 to 6.3)</i></sub>
 
 The only route whose protected objects keep explicit resource boundaries, which is why fine-grained, IAM-compatible control is realistic here and hard elsewhere.
 
@@ -296,12 +302,6 @@ Checks whether what is disclosed after retrieval, combination, cross-component p
 - ContextGuard-RAG: "ContextGuard-RAG: Contextual Integrity-Aware Retrieval-Augmented Generation with Multi-Agent Privacy Enforcement for Sensitive Document Question Answering". Faisal Alhwikem et al. Symmetry 2026. [Paper](https://doi.org/10.3390/sym18091572)
 - OCELOT: "OCELOT: Inference-Leakage Budgets for Privacy-Preserving LLM Agents". Jin Xie and Songze Li. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2606.12341)
 - CI-RELAY: "CI-RELAY: Contextual Integrity Mediation for Privacy in LLM-based Multi-Agent Systems". Runshan Hu et al. Findings of EMNLP 2026. [Paper](https://doi.org/10.18653/2026.findings-emnlp.2421)
-
-<p align="center">
-<img src="../assets/fig11-rag-control.png" alt="Schematic of retrieval-pipeline control (spans 6.1 to 6.3)" width="100%"/>
-</p>
-
-<sub><i>Figure 11 — Schematic of retrieval-pipeline control (spans 6.1 to 6.3)</i></sub>
 
 ---
 

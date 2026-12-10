@@ -25,7 +25,7 @@
 
 ## 阅读说明
 
-- 路线顺序与论文一致（§4.1–§4.6），每个子类开头是该机制的段落说明，取自正文。
+- 路线顺序与论文一致（§4.1–§4.6），每个子类开头先给出机制示意图，随后是一段机制说明，取自正文。
 - 一篇论文若在多个子类中被用作证据，会在各处重复出现，因此 113 次引用对应 103 篇去重文献；重复出现本身表示该工作跨越多个执行环节。
 - 条目按正文首次引用顺序排列，而非字母序，可自上而下顺序阅读。
 - 链接指向 `reference.bib` 记录的版本，条目由该文件生成，标题、会议与年份与论文保持同步。
@@ -39,6 +39,12 @@
 唯一不依赖外部过滤器就能约束参数化知识的方案族，也是模型需要离线运行或对外分发时的唯一选择。
 
 ### 1.1 参数控制方法 · 17 篇
+
+<p align="center">
+<img src="../assets/fig5-parameter-control.png" alt="参数控制方法示意图" width="100%"/>
+</p>
+
+<sub><i>图 5 — 参数控制方法示意图</i></sub>
 
 把授权判定映射到模型组件或计算路径上：加载哪个模块、路由到哪些专家、锁定的参数集是否解密。文献中出现三种实现形态：模块组合、专家路由与权重锁定。
 
@@ -60,13 +66,13 @@
 - SECNEURON: "SECNEURON: Reliable and flexible abuse control in local LLMs via hybrid neuron encryption". Zhiqiang Wang 等. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2506.05242)
 - Public/Private Capability Split: "Toward open weight models without risks: Separating public and private capabilities in LLMs". Charbel El Feghali 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2606.21638)
 
+### 1.2 表示干预方法 · 11 篇
+
 <p align="center">
-<img src="../assets/fig5-parameter-control.png" alt="参数控制方法示意图" width="100%"/>
+<img src="../assets/fig6-representation-intervention.png" alt="表示干预方法示意图" width="100%"/>
 </p>
 
-<sub><i>图 5 — 参数控制方法示意图</i></sub>
-
-### 1.2 表示干预方法 · 11 篇
+<sub><i>图 6 — 表示干预方法示意图</i></sub>
 
 把授权状态映射为推理期隐表示的约束，通过平移、投影、门控或参考状态引导，抑制越权知识的激活与披露。
 
@@ -82,17 +88,17 @@
 - Category-wise Steering: "Towards inference-time category-wise safety steering for large language models". Amrita Bhattacharjee 等. NeurIPS 2024 Workshops: SafeGenAI. [Paper](https://mlanthology.org/neuripsw/2024/bhattacharjee2024neuripsw-inferencetime/)
 - Feature Induction: "Identifying and manipulating personality traits in LLMs through activation engineering". Rumi Allbert 等. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2412.10427)
 
-<p align="center">
-<img src="../assets/fig6-representation-intervention.png" alt="表示干预方法示意图" width="100%"/>
-</p>
-
-<sub><i>图 6 — 表示干预方法示意图</i></sub>
-
 ---
 
 ## 2. 基于提示工程的方法
 
 *论文 §4.2 · 16 次引用*
+
+<p align="center">
+<img src="../assets/fig7-prompt-engineering.png" alt="基于提示工程的方法示意图（覆盖 2.1 与 2.2）" width="100%"/>
+</p>
+
+<sub><i>图 7 — 基于提示工程的方法示意图（覆盖 2.1 与 2.2）</i></sub>
 
 不修改权重，策略更新成本低且可用于黑盒服务；代价是执行力完全依赖模型对指令的遵循。
 
@@ -122,17 +128,17 @@
 - Prompt Fencing: "Prompt fencing: A cryptographic approach to establishing security boundaries in large language model prompts". Steven Peh. arXiv preprint 2025. [Paper](https://arxiv.org/abs/2511.19727)
 - PPA: "To protect the LLM agent against the prompt injection attack with polymorphic prompt". Zhilong Wang 等. DSN-S 2025. [Paper](https://doi.org/10.1109/dsn-s65789.2025.00037)
 
-<p align="center">
-<img src="../assets/fig7-prompt-engineering.png" alt="基于提示工程的方法示意图（覆盖 2.1 与 2.2）" width="100%"/>
-</p>
-
-<sub><i>图 7 — 基于提示工程的方法示意图（覆盖 2.1 与 2.2）</i></sub>
-
 ---
 
 ## 3. 基于权限判别的方法
 
 *论文 §4.3 · 11 次引用*
+
+<p align="center">
+<img src="../assets/fig8-authorization-decision.png" alt="基于权限判别的方法示意图（覆盖 3.1 至 3.3）" width="100%"/>
+</p>
+
+<sub><i>图 8 — 基于权限判别的方法示意图（覆盖 3.1 至 3.3）</i></sub>
 
 把“是否允许”从“生成答案”中解耦出来，因而可审计、可跨执行点复用。
 
@@ -162,17 +168,17 @@
 - DePLOI: "DePLOI: Applying NL2SQL to synthesize and audit database access control". Pranav Subramaniam 与 Sanjay Krishnan. arXiv preprint 2024. [Paper](https://arxiv.org/abs/2402.07332)
 - BDI Authorization: "BDI Agent-Based Access Control Reasoning for Multimodal Retrieval-Augmented Generation". Halil Yesil 等. FLAIRS 2026. [Paper](https://doi.org/10.32473/flairs.39.1.141759)
 
-<p align="center">
-<img src="../assets/fig8-authorization-decision.png" alt="基于权限判别的方法示意图（覆盖 3.1 至 3.3）" width="100%"/>
-</p>
-
-<sub><i>图 8 — 基于权限判别的方法示意图（覆盖 3.1 至 3.3）</i></sub>
-
 ---
 
 ## 4. 权限条件微调方法
 
 *论文 §4.4 · 16 次引用*
+
+<p align="center">
+<img src="../assets/fig9-permission-tuning.png" alt="权限条件微调方法示意图（覆盖 4.1 与 4.2）" width="100%"/>
+</p>
+
+<sub><i>图 9 — 权限条件微调方法示意图（覆盖 4.1 与 4.2）</i></sub>
 
 把授权信号内化进权重，模型无需被反复提醒即可按权限行事，以灵活性换取鲁棒性。
 
@@ -202,17 +208,17 @@
 - BackdoorAlign: "BackdoorAlign: Mitigating Fine-tuning based Jailbreak Attack with Backdoor Enhanced Safety Alignment". Jiongxiao Wang 等. NeurIPS 2024. [Paper](https://doi.org/10.52202/079017-0169)
 - B4G: "Backdoor4Good: Benchmarking beneficial uses of backdoors in LLMs". Yige Li 等. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2603.07452)
 
-<p align="center">
-<img src="../assets/fig9-permission-tuning.png" alt="权限条件微调方法示意图（覆盖 4.1 与 4.2）" width="100%"/>
-</p>
-
-<sub><i>图 9 — 权限条件微调方法示意图（覆盖 4.1 与 4.2）</i></sub>
-
 ---
 
 ## 5. 权限感知输出控制
 
 *论文 §4.5 · 22 次引用*
+
+<p align="center">
+<img src="../assets/fig10-output-control.png" alt="权限感知输出控制示意图（覆盖 5.1 与 5.2）" width="100%"/>
+</p>
+
+<sub><i>图 10 — 权限感知输出控制示意图（覆盖 5.1 与 5.2）</i></sub>
 
 最后一道防线：假定前序环节都不可完全信任，直接检查即将输出的内容。
 
@@ -248,17 +254,17 @@
 - NeMo Guardrails: "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails". Traian Rebedea 等. EMNLP 2023. [Paper](https://aclanthology.org/2023.emnlp-demo.40/)
 - INTACT: "Truthful text sanitization guided by inference attacks". Ildikó Pilán 等. Applied Soft Computing 2025. [Paper](https://doi.org/10.1016/j.asoc.2025.114013)
 
-<p align="center">
-<img src="../assets/fig10-output-control.png" alt="权限感知输出控制示意图（覆盖 5.1 与 5.2）" width="100%"/>
-</p>
-
-<sub><i>图 10 — 权限感知输出控制示意图（覆盖 5.1 与 5.2）</i></sub>
-
 ---
 
 ## 6. 检索链路控制
 
 *论文 §4.6 · 20 次引用*
+
+<p align="center">
+<img src="../assets/fig11-rag-control.png" alt="检索链路控制示意图（覆盖 6.1 至 6.3）" width="100%"/>
+</p>
+
+<sub><i>图 11 — 检索链路控制示意图（覆盖 6.1 至 6.3）</i></sub>
 
 唯一能让受保护对象保留显式资源边界的路线，因此细粒度、与既有 IAM 兼容的控制在这里最现实，在其他路线则很难。
 
@@ -296,12 +302,6 @@
 - ContextGuard-RAG: "ContextGuard-RAG: Contextual Integrity-Aware Retrieval-Augmented Generation with Multi-Agent Privacy Enforcement for Sensitive Document Question Answering". Faisal Alhwikem 等. Symmetry 2026. [Paper](https://doi.org/10.3390/sym18091572)
 - OCELOT: "OCELOT: Inference-Leakage Budgets for Privacy-Preserving LLM Agents". Jin Xie 与 Songze Li. arXiv preprint 2026. [Paper](https://arxiv.org/abs/2606.12341)
 - CI-RELAY: "CI-RELAY: Contextual Integrity Mediation for Privacy in LLM-based Multi-Agent Systems". Runshan Hu 等. Findings of EMNLP 2026. [Paper](https://doi.org/10.18653/2026.findings-emnlp.2421)
-
-<p align="center">
-<img src="../assets/fig11-rag-control.png" alt="检索链路控制示意图（覆盖 6.1 至 6.3）" width="100%"/>
-</p>
-
-<sub><i>图 11 — 检索链路控制示意图（覆盖 6.1 至 6.3）</i></sub>
 
 ---
 
