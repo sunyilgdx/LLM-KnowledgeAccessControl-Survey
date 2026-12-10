@@ -8,7 +8,7 @@ A taxonomy, an end-to-end control framework, and an evaluation baseline for perm
 [![Paper (中文)](https://img.shields.io/badge/Paper-%E4%B8%AD%E6%96%87%E7%89%88-b31b1b.svg)](./KAC_Paper.pdf)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.15133-b31b1b.svg)](https://arxiv.org/abs/2612.15133)
 
 <sub>中文导读见 <a href="./README.zh-CN.md">README.zh-CN.md</a></sub>
 
@@ -419,12 +419,12 @@ If this survey or its taxonomy helps your work, please cite it:
 @article{kacsurvey2026,
   title   = {Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques},
   author  = {Sun, Yi and Zheng, Yu and Wu, Zhengya and Ding, Kun and Ma, Xinjian and Hao, Wenning and Zhang, Yujian},
-  journal = {Manuscript},
+  journal = {arXiv preprint arXiv:2612.15133},
   year    = {2026}
 }
 ```
 
-A machine-readable record lives in [CITATION.cff](./CITATION.cff). The arXiv identifier will replace `XXXX.XXXXX` once the preprint is announced.
+A machine-readable record lives in [CITATION.cff](./CITATION.cff). The preprint is available on [arXiv:2612.15133](https://arxiv.org/abs/2612.15133).
 
 ## Contributing
 

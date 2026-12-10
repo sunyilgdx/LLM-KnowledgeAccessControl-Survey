@@ -8,6 +8,7 @@
 [![Paper (EN)](https://img.shields.io/badge/Paper-English%20PDF-b31b1b.svg)](./KAC_Paper_en_acmart.pdf)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.15133-b31b1b.svg)](https://arxiv.org/abs/2612.15133)
 
 <sub>English version: <a href="./README.md">README.md</a></sub>
 
@@ -420,12 +421,12 @@
 @article{kacsurvey2026,
   title   = {Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques},
   author  = {Sun, Yi and Zheng, Yu and Wu, Zhengya and Ding, Kun and Ma, Xinjian and Hao, Wenning and Zhang, Yujian},
-  journal = {Manuscript},
+  journal = {arXiv preprint arXiv:2612.15133},
   year    = {2026}
 }
 ```
 
-机器可读记录见 [CITATION.cff](./CITATION.cff)。arXiv 编号公布后将替换 `XXXX.XXXXX`。
+机器可读记录见 [CITATION.cff](./CITATION.cff)。预印本已发布于 [arXiv:2612.15133](https://arxiv.org/abs/2612.15133)。
 
 ## 参与贡献
 

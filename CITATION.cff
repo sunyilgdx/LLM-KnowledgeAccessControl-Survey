@@ -50,6 +50,9 @@ version: "0.2"
 date-released: "2026-12-09"
 license: CC-BY-4.0
 repository-code: "https://github.com/sunyilgdx/LLM-KnowledgeAccessControl-Survey"
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2612.15133"
 keywords:
   - knowledge access control
   - large language models
