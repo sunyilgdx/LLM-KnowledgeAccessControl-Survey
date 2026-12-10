@@ -6,7 +6,7 @@ A taxonomy, an end-to-end control framework, and an evaluation baseline for perm
 
 [![Paper (EN)](https://img.shields.io/badge/Paper-English%20PDF-b31b1b.svg)](./KAC_Paper_en_acmart.pdf)
 [![Paper (中文)](https://img.shields.io/badge/Paper-%E4%B8%AD%E6%96%87%E7%89%88-b31b1b.svg)](./KAC_Paper.pdf)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](./LICENSE)
+[![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.15133-b31b1b.svg)](https://arxiv.org/abs/2612.15133)
 
@@ -432,4 +432,4 @@ Corrections, missing work, and taxonomy suggestions are welcome — please read 
 
 ## License
 
-Text and figures are released under [CC BY 4.0](./LICENSE). If you reuse a figure, please attribute this survey.
+Text and figures are released under [CC BY-NC-ND 4.0](./LICENSE). You may share them with attribution, but commercial use, adaptation, translation, and republication require written permission. If you reuse a figure, please attribute this survey.

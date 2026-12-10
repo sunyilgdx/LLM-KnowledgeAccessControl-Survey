@@ -43,7 +43,7 @@ Typos, broken references, and factual errors in [README.md](./README.md), [READM
 
 ## Reusing figures
 
-Figures in `assets/` are released under CC BY 4.0. Reuse is allowed with attribution to this survey. For the canonical versions with vector quality, use the PDFs in this repository.
+Figures in `assets/` are released under CC BY-NC-ND 4.0. Sharing with attribution to this survey is allowed; commercial use, adaptation, and republication require written permission. For the canonical versions with vector quality, use the PDFs in this repository.
 
 ## Review criteria
 

@@ -6,7 +6,7 @@
 
 [![论文（中文）](https://img.shields.io/badge/Paper-%E4%B8%AD%E6%96%87%E7%89%88-b31b1b.svg)](./KAC_Paper.pdf)
 [![Paper (EN)](https://img.shields.io/badge/Paper-English%20PDF-b31b1b.svg)](./KAC_Paper_en_acmart.pdf)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](./LICENSE)
+[![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.15133-b31b1b.svg)](https://arxiv.org/abs/2612.15133)
 
@@ -434,4 +434,4 @@
 
 ## 许可协议
 
-正文与插图采用 [CC BY 4.0](./LICENSE) 许可。转载插图时请标注本综述出处。
+正文与插图采用 [CC BY-NC-ND 4.0](./LICENSE) 许可（署名—非商业—禁止演绎）：可署名分享，商业使用、改编、翻译与再出版需获得作者书面授权。转载插图时请标注本综述出处。

@@ -48,7 +48,7 @@ authors:
 year: 2026
 version: "0.2"
 date-released: "2026-12-09"
-license: CC-BY-4.0
+license: CC-BY-NC-ND-4.0
 repository-code: "https://github.com/sunyilgdx/LLM-KnowledgeAccessControl-Survey"
 identifiers:
   - type: url
